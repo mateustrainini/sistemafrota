@@ -1,0 +1,10 @@
+.report-summary{align-items:stretch;display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.report-summary-card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:15px 17px}
+.report-summary-card span{color:#8290a5;display:block;font-size:10px;margin-bottom:8px}
+.report-summary-card strong{color:#27364f;font-family:Manrope,sans-serif;font-size:19px;font-weight:800}
+.report-table-card{margin-top:5px}
+.interval-card{margin-top:15px}
+.comparison-note{color:#7d8ba0;font-size:11px;margin:12px 2px}
+.comparison-note strong{color:#41516a}
+@media(max-width:1199px){.report-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:575.98px){.report-summary{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.report-summary-card{padding:12px}.report-summary-card span{font-size:9px}.report-summary-card strong{font-size:16px}}

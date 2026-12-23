@@ -1,0 +1,29 @@
+const loginToken = localStorage.getItem(Frota.tokenKey);
+if (loginToken) {
+  api('/api/auth/me')
+    .then(() => window.location.replace('/dashboard.html'))
+    .catch(() => localStorage.removeItem(Frota.tokenKey));
+}
+
+const form = document.getElementById('login-form')
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const button = event.currentTarget.querySelector('button[type=submit]');
+  button.disabled = true;
+  
+  document.getElementById('login-error').classList.add('d-none');
+  try {
+    const result = await api('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ 
+        email: document.getElementById('login-email').value.trim(), 
+        password: document.getElementById('login-password').value 
+      })
+    });
+    localStorage.setItem(Frota.tokenKey, result.access_token);
+    window.location.assign('/dashboard.html');
+  } catch (error) { showLoginError(error.message); }
+  finally { button.disabled = false; }
+});

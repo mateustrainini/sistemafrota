@@ -1,0 +1,4 @@
+#view-vehicles .search-wrap{align-items:center;display:flex;gap:7px;position:relative;width:235px}
+#view-vehicles .search-wrap>span{color:#9aa5b5;font-size:21px;position:absolute;left:11px;top:1px}
+#view-vehicles .search-wrap .form-control{padding-left:34px}
+@media(max-width:575.98px){#view-vehicles .search-wrap{width:100%}}

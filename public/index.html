@@ -1,113 +1,13 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
-  <title>Frota | Gestao de frota</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-  <main id="login-screen" class="login-layout">
-    <section class="login-card">
-      <a class="brand-mark mb-4" href="#" aria-label="Frota">F<span>+</span></a>
-      <p class="eyebrow">GESTAO DE FROTA</p>
-      <h1 class="h3 fw-bold mb-2">Bem-vindo de volta</h1>
-      <p class="text-secondary mb-4">Entre para acessar os dados da sua frota.</p>
-      <div id="login-error" class="alert alert-danger d-none" role="alert"></div>
-      <form id="login-form">
-        <label class="form-label" for="login-email">E-mail</label>
-        <input id="login-email" class="form-control form-control-lg mb-3" type="email" autocomplete="username" required>
-        <label class="form-label" for="login-password">Senha</label>
-        <input id="login-password" class="form-control form-control-lg mb-4" type="password" autocomplete="current-password" required>
-        <button class="btn btn-primary btn-lg w-100" type="submit">Entrar no sistema</button>
-      </form>
-      <p class="small text-secondary mt-4 mb-0">O acesso e criado pelo administrador do projeto Supabase.</p>
-    </section>
-  </main>
-
-  <div id="app-screen" class="app-layout d-none">
-    <aside class="sidebar">
-      <a class="brand" href="#" data-screen="dashboard"><span class="brand-mark">F<span>+</span></span><span>frota<span class="brand-dot">.</span></span></a>
-      <div class="eyebrow sidebar-label">MENU PRINCIPAL</div>
-      <nav class="nav flex-column" aria-label="Navegacao principal">
-        <a class="nav-link active" href="#" data-screen="dashboard"><span class="nav-icon">⌂</span>Visao geral</a>
-        <a class="nav-link" href="#" data-screen="vehicles"><span class="nav-icon">▣</span>Veiculos</a>
-        <a class="nav-link" href="#" data-screen="fuel"><span class="nav-icon">◉</span>Abastecimentos</a>
-        <a class="nav-link" href="#" data-screen="maintenance"><span class="nav-icon">⚙</span>Manutencoes</a>
-        <a class="nav-link" href="#" data-screen="reports"><span class="nav-icon">▤</span>Relatorios</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="user-chip"><span class="user-avatar">F</span><span id="user-email" class="user-email"></span></div>
-        <button id="logout-button" class="btn btn-logout w-100 text-start">↪ <span class="ms-2">Sair da conta</span></button>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <header class="topbar">
-        <button class="btn mobile-menu d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobile-nav" aria-label="Abrir menu">☰</button>
-        <div id="breadcrumb" class="text-secondary small">Frota <span class="mx-2">/</span> Visao geral</div>
-        <div class="topbar-date" id="today-label"></div>
-      </header>
-      <div class="offcanvas offcanvas-start mobile-offcanvas" tabindex="-1" id="mobile-nav">
-        <div class="offcanvas-header"><a class="brand" href="#" data-screen="dashboard"><span class="brand-mark">F<span>+</span></span><span>frota<span class="brand-dot">.</span></span></a><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
-        <div class="offcanvas-body"><nav class="nav flex-column">
-          <a class="nav-link" href="#" data-screen="dashboard">⌂ &nbsp; Visao geral</a>
-          <a class="nav-link" href="#" data-screen="vehicles">▣ &nbsp; Veiculos</a>
-          <a class="nav-link" href="#" data-screen="fuel">◉ &nbsp; Abastecimentos</a>
-          <a class="nav-link" href="#" data-screen="maintenance">⚙ &nbsp; Manutencoes</a>
-          <a class="nav-link" href="#" data-screen="reports">▤ &nbsp; Relatorios</a>
-        </nav></div>
-      </div>
-
-      <div class="page-container">
-        <section id="view-dashboard" class="view-panel">
-          <div class="page-heading"><div><p class="eyebrow">PAINEL DE CONTROLE</p><h1>Visao geral</h1><p class="text-secondary mb-0">Custos, quilometragem e consumo da sua frota.</p></div><div class="report-controls"><label for="dashboard-month">Mes de referencia</label><input id="dashboard-month" type="month" class="form-control"><select id="trend-months" class="form-select" aria-label="Periodo do grafico"><option value="6">Ultimos 6 meses</option><option value="12">Ultimos 12 meses</option></select></div></div>
-          <div id="dashboard-error" class="alert alert-danger d-none" role="alert"></div>
-          <div id="dashboard-metrics" class="row g-3 dashboard-metrics"></div>
-          <div class="row g-3 mt-1">
-            <div class="col-xl-7"><div class="chart-card"><div class="chart-heading"><div><h2>Custos por veiculo</h2><p>Combustivel e manutencao no mes selecionado</p></div></div><div class="chart-frame"><canvas id="expense-by-vehicle"></canvas><div id="vehicle-chart-empty" class="chart-empty d-none">Sem lancamentos de veiculos neste mes.</div></div></div></div>
-            <div class="col-xl-5"><div class="chart-card"><div class="chart-heading"><div><h2>Gastos ao longo do tempo</h2><p>Total mensal de combustivel e manutencao</p></div></div><div class="chart-frame"><canvas id="monthly-expenses"></canvas></div></div></div>
-          </div>
-          <div class="row g-3 mt-1"><div class="col-lg-7"><div class="table-card ranking-card"><div class="table-toolbar"><div><h2 class="h6 mb-1">Ranking de veiculos</h2><span class="small text-secondary">Compare custos e eficiencia no mes</span></div><select id="ranking-metric" class="form-select ranking-select" aria-label="Ordenar ranking"><option value="total_cost">Gasto total</option><option value="cost_per_km">Custo por km</option></select></div><div id="ranking-summary" class="ranking-summary"></div></div></div>
-            <div class="col-lg-5"><div class="quick-actions"><div class="quick-actions-title"><h2 class="h6 mb-1">Acoes rapidas</h2><span class="small text-secondary">Mantenha os dados atualizados</span></div><button class="quick-action" data-screen="vehicles"><span class="action-icon icon-blue">▣</span><span><strong>Gerenciar veiculos</strong><small>Cadastro e busca por placa</small></span><span class="action-arrow">→</span></button><button class="quick-action" data-screen="fuel"><span class="action-icon icon-green">◉</span><span><strong>Lancar abastecimento</strong><small>Atualize consumo e despesas</small></span><span class="action-arrow">→</span></button><button class="quick-action" data-screen="maintenance"><span class="action-icon icon-orange">⚙</span><span><strong>Lancar manutencao</strong><small>Consulte o historico de servicos</small></span><span class="action-arrow">→</span></button></div></div>
-          </div>
-        </section>
-
-        <section id="view-reports" class="view-panel d-none">
-          <div class="page-heading"><div><p class="eyebrow">ANALISE DA OPERACAO</p><h1>Relatorios mensais</h1><p class="text-secondary mb-0">Resumo financeiro, quilometragem e consumo por veiculo.</p></div><div class="report-controls"><label for="report-month">Mes de referencia</label><input id="report-month" type="month" class="form-control"></div></div>
-          <div id="report-error" class="alert alert-danger d-none" role="alert"></div>
-          <div id="report-summary" class="report-summary"></div>
-          <div class="table-card report-table-card"><div class="table-toolbar"><div><h2 class="h6 mb-1">Resumo por veiculo</h2><span id="report-caption" class="small text-secondary"></span></div></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>VEICULO</th><th>KM RODADOS</th><th>LITROS</th><th>CONSUMO KM/L</th><th>COMBUSTIVEL</th><th>MANUTENCAO</th><th>TOTAL</th><th>CUSTO / KM</th></tr></thead><tbody id="report-rows"></tbody></table><div id="report-empty" class="empty-state d-none"><span class="empty-icon">▤</span><strong>Nenhum lancamento neste mes</strong><span>Selecione outro mes ou registre abastecimentos e manutencoes.</span></div></div></div>
-          <div class="table-card interval-card"><div class="table-toolbar"><div><h2 class="h6 mb-1">Consumo entre tanques cheios</h2><span class="small text-secondary">Intervalos concluidos no mes selecionado</span></div></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>VEICULO</th><th>PERIODO</th><th>DIAS</th><th>KM RODADOS</th><th>LITROS</th><th>VALOR</th><th>CONSUMO</th></tr></thead><tbody id="consumption-rows"></tbody></table><div id="consumption-empty" class="empty-state d-none"><span class="empty-icon">◉</span><strong>Nenhum intervalo concluido neste mes</strong><span>O consumo aparece entre dois abastecimentos de tanque cheio.</span></div></div></div>
-          <p id="month-comparison" class="comparison-note"></p>
-        </section>
-
-        <section id="view-vehicles" class="view-panel d-none">
-          <div class="page-heading"><div><p class="eyebrow">CADASTRO E CONTROLE</p><h1>Veiculos</h1><p class="text-secondary mb-0">Gerencie os veiculos da sua frota.</p></div><button class="btn btn-primary" data-action="new-vehicle">+ Novo veiculo</button></div>
-          <div class="table-card"><div class="table-toolbar"><div><h2 class="h6 mb-1">Todos os veiculos</h2><span id="vehicle-count" class="small text-secondary"></span></div><div class="search-wrap"><span>⌕</span><input id="vehicle-search" class="form-control" placeholder="Buscar por placa..." aria-label="Buscar por placa"></div></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>VEICULO</th><th>PLACA</th><th>TIPO</th><th>KM INICIAL</th><th>STATUS</th><th class="text-end">ACOES</th></tr></thead><tbody id="vehicle-rows"></tbody></table><div id="vehicle-empty" class="empty-state d-none"><span class="empty-icon">▣</span><strong>Nenhum veiculo cadastrado</strong><span>Adicione o primeiro veiculo para iniciar.</span><button class="btn btn-sm btn-primary mt-2" data-action="new-vehicle">Adicionar veiculo</button></div></div></div>
-        </section>
-
-        <section id="view-fuel" class="view-panel d-none">
-          <div class="page-heading"><div><p class="eyebrow">CUSTOS E CONSUMO</p><h1>Abastecimentos</h1><p class="text-secondary mb-0">Consulte e registre os abastecimentos da frota.</p></div><button class="btn btn-primary" data-action="new-fuel">+ Novo abastecimento</button></div>
-          <div class="table-card"><div class="table-toolbar filter-toolbar"><div><h2 class="h6 mb-1">Lancamentos</h2><span id="fuel-count" class="small text-secondary"></span></div><div class="filter-group"><select id="fuel-vehicle-filter" class="form-select" aria-label="Filtrar por veiculo"><option value="">Todos os veiculos</option></select><input id="fuel-from" class="form-control" type="date" aria-label="Data inicial"><input id="fuel-to" class="form-control" type="date" aria-label="Data final"><button class="btn btn-light" data-action="filter-fuel">Filtrar</button></div></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>DATA</th><th>VEICULO</th><th>KM</th><th>LITROS</th><th>TOTAL</th><th>CONSUMO</th><th class="text-end">ACOES</th></tr></thead><tbody id="fuel-rows"></tbody></table><div id="fuel-empty" class="empty-state d-none"><span class="empty-icon">◉</span><strong>Nenhum abastecimento encontrado</strong><span>Registre um abastecimento para acompanhar o consumo.</span></div></div></div>
-        </section>
-
-        <section id="view-maintenance" class="view-panel d-none">
-          <div class="page-heading"><div><p class="eyebrow">HISTORICO DE SERVICOS</p><h1>Manutencoes</h1><p class="text-secondary mb-0">Acompanhe os servicos realizados em cada veiculo.</p></div><button class="btn btn-primary" data-action="new-maintenance">+ Nova manutencao</button></div>
-          <div class="table-card"><div class="table-toolbar filter-toolbar"><div><h2 class="h6 mb-1">Historico de manutencoes</h2><span id="maintenance-count" class="small text-secondary"></span></div><div class="filter-group"><select id="maintenance-vehicle-filter" class="form-select" aria-label="Filtrar por veiculo"><option value="">Todos os veiculos</option></select><select id="maintenance-type-filter" class="form-select" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option></select><input id="maintenance-from" class="form-control" type="date" aria-label="Data inicial"><input id="maintenance-to" class="form-control" type="date" aria-label="Data final"><button class="btn btn-light" data-action="filter-maintenance">Filtrar</button></div></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>DATA</th><th>VEICULO</th><th>SERVICO</th><th>LOCAL</th><th>KM</th><th>CUSTO</th><th class="text-end">ACOES</th></tr></thead><tbody id="maintenance-rows"></tbody></table><div id="maintenance-empty" class="empty-state d-none"><span class="empty-icon">⚙</span><strong>Nenhuma manutencao encontrada</strong><span>Registre um servico para construir o historico.</span></div></div></div>
-        </section>
-      </div>
-    </main>
-  </div>
-
-  <div class="modal fade" id="record-modal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><div><p class="eyebrow mb-1">DADOS DO REGISTRO</p><h2 id="modal-title" class="modal-title h5"></h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div><form id="record-form"><div class="modal-body"><div id="form-error" class="alert alert-danger d-none" role="alert"></div><div id="form-fields" class="row g-3"></div></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary">Salvar registro</button></div></form></div></div>
-  </div>
-  <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3" aria-live="polite"></div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="/app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="0;url=/login.html">
+    <title>Frota | Gestao de frota</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <p>Abrindo o sistema. <a href="/login.html">Ir para o login</a>.</p>
+  </body>
 </html>

@@ -130,8 +130,15 @@ Para publicar, ainda e necessario configurar credenciais do Supabase, HTTPS e o 
 
 ```
 frota/
-  public/ (index.html, styles.css, app.js)
+  public/
+    index.html
+    login.html, dashboard.html, vehicles.html, fuel.html, maintenance.html, reports.html
+    css/ (style.css importa general.css e os estilos de cada tela)
+    js/ (app.js e scripts específicos de cada tela)
   lib/fleet-calculations.js
+  api/
+    index.js, clients.js, helpers.js, authenticate.js
+    routes/ (modulos por grupo: auth, veiculos, combustivel, manutencao e relatorios)
   test/fleet-calculations.test.js
   scripts/backup.ps1
   server.js
@@ -155,8 +162,3 @@ frota/
 4. Execute `npm install` e `npm start`; acesse `http://localhost:3000`.
 
 O escopo atual usa uma frota isolada por usuario. Os relatorios estao implementados; a conexao e publicacao em producao aguardam as credenciais e o host escolhidos.
-
-## Pontos a confirmar
-
-- Algum caminhao usa Arla 32 ou tem dois tanques?
-- E para uma empresa so ou pretende vender para varias?

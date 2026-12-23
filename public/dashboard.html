@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Visao geral | Frota</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="brand" href="/dashboard.html"><span class="brand-mark">F<span>+</span></span><span>frota<span class="brand-dot">.</span></span></a>
+      <div class="eyebrow sidebar-label">MENU PRINCIPAL</div>
+      <nav class="nav flex-column" aria-label="Navegacao principal">
+        <a class="nav-link active" href="/dashboard.html"><span class="nav-icon">⌂</span>Visao geral</a>
+        <a class="nav-link" href="/vehicles.html"><span class="nav-icon">▣</span>Veiculos</a>
+        <a class="nav-link" href="/fuel.html"><span class="nav-icon">◉</span>Abastecimentos</a>
+        <a class="nav-link" href="/maintenance.html"><span class="nav-icon">⚙</span>Manutencoes</a>
+        <a class="nav-link" href="/reports.html"><span class="nav-icon">▤</span>Relatorios</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-chip"><span class="user-avatar">F</span><span id="user-email" class="user-email"></span></div>
+        <a href="/login.html" data-logout class="btn btn-logout w-100 text-start">↪ <span class="ms-2">Sair da conta</span></a>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="btn mobile-menu d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobile-nav" aria-label="Abrir menu">☰</button>
+        <div class="text-secondary small">Frota <span class="mx-2">/</span> Visao geral</div>
+        <div class="topbar-date" id="today-label"></div>
+      </header>
+      <div class="offcanvas offcanvas-start mobile-offcanvas" tabindex="-1" id="mobile-nav">
+        <div class="offcanvas-header"><a class="brand" href="/dashboard.html"><span class="brand-mark">F<span>+</span></span><span>frota<span class="brand-dot">.</span></span></a><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar menu"></button></div>
+        <div class="offcanvas-body"><nav class="nav flex-column">
+          <a class="nav-link active" href="/dashboard.html">⌂ &nbsp; Visao geral</a>
+          <a class="nav-link" href="/vehicles.html">▣ &nbsp; Veiculos</a>
+          <a class="nav-link" href="/fuel.html">◉ &nbsp; Abastecimentos</a>
+          <a class="nav-link" href="/maintenance.html">⚙ &nbsp; Manutencoes</a>
+          <a class="nav-link" href="/reports.html">▤ &nbsp; Relatorios</a>
+        </nav></div>
+      </div>
+      <div class="page-container">
+        <section id="view-dashboard" class="view-panel">
+          <div class="page-heading"><div><p class="eyebrow">PAINEL DE CONTROLE</p><h1>Visao geral</h1><p class="text-secondary mb-0">Custos, quilometragem e consumo da sua frota.</p></div><div class="report-controls"><label for="dashboard-month">Mes de referencia</label><input id="dashboard-month" type="month" class="form-control"><select id="trend-months" class="form-select" aria-label="Periodo do grafico"><option value="6">Ultimos 6 meses</option><option value="12">Ultimos 12 meses</option></select></div></div>
+          <div id="dashboard-error" class="alert alert-danger d-none" role="alert"></div>
+          <div id="dashboard-metrics" class="row g-3 dashboard-metrics"></div>
+          <div class="row g-3 mt-1">
+            <div class="col-xl-7"><div class="chart-card"><div class="chart-heading"><div><h2>Custos por veiculo</h2><p>Combustivel e manutencao no mes selecionado</p></div></div><div class="chart-frame"><canvas id="expense-by-vehicle"></canvas><div id="vehicle-chart-empty" class="chart-empty d-none">Sem lancamentos de veiculos neste mes.</div></div></div></div>
+            <div class="col-xl-5"><div class="chart-card"><div class="chart-heading"><div><h2>Gastos ao longo do tempo</h2><p>Total mensal de combustivel e manutencao</p></div></div><div class="chart-frame"><canvas id="monthly-expenses"></canvas></div></div></div>
+          </div>
+          <div class="row g-3 mt-1"><div class="col-lg-7"><div class="table-card ranking-card"><div class="table-toolbar"><div><h2 class="h6 mb-1">Ranking de veiculos</h2><span class="small text-secondary">Compare custos e eficiencia no mes</span></div><select id="ranking-metric" class="form-select ranking-select" aria-label="Ordenar ranking"><option value="total_cost">Gasto total</option><option value="cost_per_km">Custo por km</option></select></div><div id="ranking-summary" class="ranking-summary"></div></div></div>
+            <div class="col-lg-5"><div class="quick-actions"><div class="quick-actions-title"><h2 class="h6 mb-1">Acoes rapidas</h2><span class="small text-secondary">Mantenha os dados atualizados</span></div><a class="quick-action" href="/vehicles.html"><span class="action-icon icon-blue">▣</span><span><strong>Gerenciar veiculos</strong><small>Cadastro e busca por placa</small></span><span class="action-arrow">→</span></a><a class="quick-action" href="/fuel.html"><span class="action-icon icon-green">◉</span><span><strong>Lancar abastecimento</strong><small>Atualize consumo e despesas</small></span><span class="action-arrow">→</span></a><a class="quick-action" href="/maintenance.html"><span class="action-icon icon-orange">⚙</span><span><strong>Lancar manutencao</strong><small>Consulte o historico de servicos</small></span><span class="action-arrow">→</span></a></div></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

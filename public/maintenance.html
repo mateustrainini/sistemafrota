@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Manutencoes | Frota</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="brand" href="/dashboard.html"><span class="brand-mark">F<span>+</span></span><span>frota<span class="brand-dot">.</span></span></a>
+      <div class="eyebrow sidebar-label">MENU PRINCIPAL</div>
+      <nav class="nav flex-column" aria-label="Navegacao principal">
+        <a class="nav-link" href="/dashboard.html"><span class="nav-icon">⌂</span>Visao geral</a><a class="nav-link" href="/vehicles.html"><span class="nav-icon">▣</span>Veiculos</a><a class="nav-link" href="/fuel.html"><span class="nav-icon">◉</span>Abastecimentos</a><a class="nav-link active" href="/maintenance.html"><span class="nav-icon">⚙</span>Manutencoes</a><a class="nav-link" href="/reports.html"><span class="nav-icon">▤</span>Relatorios</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="user-chip"><span class="user-avatar">F</span><span id="user-email" class="user-email"></span></div><a href="/login.html" data-logout class="btn btn-logout w-100 text-start">↪ <span class="ms-2">Sair da conta</span></a></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><button class="btn mobile-menu d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobile-nav" aria-label="Abrir menu">☰</button><div class="text-secondary small">Frota <span class="mx-2">/</span> Manutencoes</div><div class="topbar-date" id="today-label"></div></header>
+      <div class="offcanvas offcanvas-start mobile-offcanvas" tabindex="-1" id="mobile-nav">
+        <div class="offcanvas-header"><a class="brand" href="/dashboard.html"><span class="brand-mark">F<span>+</span></span><span>frota<span class="brand-dot">.</span></span></a><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar menu"></button></div>
+        <div class="offcanvas-body"><nav class="nav flex-column"><a class="nav-link" href="/dashboard.html">⌂ &nbsp; Visao geral</a><a class="nav-link" href="/vehicles.html">▣ &nbsp; Veiculos</a><a class="nav-link" href="/fuel.html">◉ &nbsp; Abastecimentos</a><a class="nav-link active" href="/maintenance.html">⚙ &nbsp; Manutencoes</a><a class="nav-link" href="/reports.html">▤ &nbsp; Relatorios</a></nav></div>
+      </div>
+      <div class="page-container">
+        <section id="view-maintenance" class="view-panel">
+          <div class="page-heading"><div><p class="eyebrow">HISTORICO DE SERVICOS</p><h1>Manutencoes</h1><p class="text-secondary mb-0">Acompanhe os servicos realizados em cada veiculo.</p></div><button class="btn btn-primary" data-action="new-maintenance">+ Nova manutencao</button></div>
+          <div class="table-card"><div class="table-toolbar filter-toolbar"><div><h2 class="h6 mb-1">Historico de manutencoes</h2><span id="maintenance-count" class="small text-secondary"></span></div><div class="filter-group"><select id="maintenance-vehicle-filter" class="form-select" aria-label="Filtrar por veiculo"><option value="">Todos os veiculos</option></select><select id="maintenance-type-filter" class="form-select" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option></select><input id="maintenance-from" class="form-control" type="date" aria-label="Data inicial"><input id="maintenance-to" class="form-control" type="date" aria-label="Data final"><button class="btn btn-light" data-action="filter-maintenance">Filtrar</button></div></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>DATA</th><th>VEICULO</th><th>SERVICO</th><th>LOCAL</th><th>KM</th><th>CUSTO</th><th class="text-end">ACOES</th></tr></thead><tbody id="maintenance-rows"></tbody></table><div id="maintenance-empty" class="empty-state d-none"><span class="empty-icon">⚙</span><strong>Nenhuma manutencao encontrada</strong><span>Registre um servico para construir o historico.</span></div></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="modal fade" id="record-modal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><div><p class="eyebrow mb-1">DADOS DO REGISTRO</p><h2 id="modal-title" class="modal-title h5"></h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div><form id="record-form"><div class="modal-body"><div id="form-error" class="alert alert-danger d-none" role="alert"></div><div id="form-fields" class="row g-3"></div></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary">Salvar registro</button></div></form></div></div></div>
+  <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="/js/records.js"></script>
+  <script src="/js/maintenance.js"></script>
+</body>
+</html>

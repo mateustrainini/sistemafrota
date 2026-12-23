@@ -1,0 +1,7 @@
+.login-layout{align-items:center;background:radial-gradient(ellipse at 75% 15%,#e6edff,transparent 42%),var(--canvas);display:flex;justify-content:center;min-height:100vh;padding:20px}
+.login-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 15px 50px rgba(34,54,94,.08);max-width:420px;padding:36px;width:100%}
+.login-card>.brand-mark{height:44px;width:44px}
+.login-card h1{color:#202e46;letter-spacing:-.7px}
+.login-card .form-label{font-size:12px}
+.login-card .form-control{font-size:14px;min-height:46px}
+@media(max-width:575.98px){.login-card{padding:27px 23px}}

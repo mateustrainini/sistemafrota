@@ -1,0 +1,7 @@
+#view-maintenance .filter-toolbar{align-items:flex-start;gap:14px}
+#view-maintenance .filter-group{align-items:center;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#view-maintenance .filter-group .form-select{min-width:145px}
+#view-maintenance .filter-group input[type=date]{max-width:145px}
+#view-maintenance .filter-group .btn{font-size:12px}
+@media(max-width:1199px){#view-maintenance .filter-group .form-select{min-width:125px}}
+@media(max-width:575.98px){#view-maintenance .filter-group{justify-content:flex-start;width:100%}#view-maintenance .filter-group .form-select{flex:1;min-width:calc(50% - 5px)}#view-maintenance .filter-group input[type=date]{flex:1;max-width:calc(50% - 5px)}}
