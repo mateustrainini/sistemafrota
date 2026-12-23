@@ -114,6 +114,5 @@ window.Frota = {
   monthLabel,
   monthQuery,
   percentChange,
-  variationMarkup,
   requireAuth
 };

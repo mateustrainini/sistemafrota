@@ -1,8 +1,14 @@
-const loginToken = localStorage.getItem(Frota.tokenKey) ?? null;
+const loginToken = localStorage.getItem(Frota.tokenKey) || null;
 if (loginToken) {
   api('/api/auth/me')
     .then(() => window.location.replace('/dashboard.html'))
     .catch(() => localStorage.removeItem(Frota.tokenKey));
+}
+
+function showLoginError(message) {
+  const alert = document.getElementById('login-error');
+  alert.textContent = message;
+  alert.classList.remove('d-none');
 }
 
 const form = document.getElementById('login-form')

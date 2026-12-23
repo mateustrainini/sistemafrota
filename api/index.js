@@ -21,10 +21,7 @@ router.post('/auth/login', rateLimit({
 router.get('/auth/me', authenticate, auth.currentUser);
 router.get('/health', health);
 
-router.use((req, res, next) => {
-  if (req.path.startsWith('/auth/')) return next();
-  return authenticate(req, res, next);
-});
+router.use(authenticate);
 
 // ======== VEÍCULOS ===========
 router.get('/veiculos', asyncRoute(vehicles.list));
