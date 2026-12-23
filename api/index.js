@@ -11,6 +11,8 @@ const maintenance = require('./routes/maintenance');
 
 const router = express.Router();
 
+router.get('/health', health);
+
 router.post('/auth/login', rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,
@@ -18,10 +20,10 @@ router.post('/auth/login', rateLimit({
   legacyHeaders: false,
   message: { error: 'Muitas tentativas de login. Tente novamente em 15 minutos.' }
 }), asyncRoute(auth.login));
-router.get('/auth/me', authenticate, auth.currentUser);
-router.get('/health', health);
 
+// ======== ROTAS PROTEGIDAS ===========
 router.use(authenticate);
+router.get('/auth/me', auth.currentUser);
 
 // ======== VEÍCULOS ===========
 router.get('/veiculos', asyncRoute(vehicles.list));

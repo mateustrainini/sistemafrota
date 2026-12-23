@@ -18,17 +18,21 @@ function esc(value) {
 }
 
 async function api(url, options = {}) {
-  const token = localStorage.getItem(TOKEN_KEY);
+  const token = localStorage.getItem(TOKEN_KEY) || null;
+
   const headers = { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers };
+  
   if (token) headers.Authorization = `Bearer ${token}`;
+
   const response = await fetch(url, { ...options, headers });
   const body = await response.json().catch(() => ({}));
+  
   if (!response.ok) {
     if (response.status === 401 && token) {
       localStorage.removeItem(TOKEN_KEY);
       if (window.location.pathname !== '/login.html') window.location.assign('/login.html');
     }
-    throw new Error(body.error || 'Nao foi possivel concluir a solicitacao.');
+    throw new Error(body.error || 'Não foi possível concluir a solicitação.');
   }
   return body;
 }
