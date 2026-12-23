@@ -1,0 +1,48 @@
+# Gestao de frota
+
+Aplicacao web para cadastrar veiculos, abastecimentos e manutencoes. A interface e servida pelo Express; autenticacao e persistencia usam Supabase.
+
+## Preparar o Supabase
+
+1. Crie um projeto Supabase e execute [banco.sql](./banco.sql) no SQL Editor.
+2. Em **Authentication > Users**, crie o usuario inicial (e-mail e senha).
+3. Copie `.env.example` para `.env` e preencha os dados em **Project Settings > API**:
+   - `SUPABASE_URL`
+   - `SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+
+Nunca use ou publique a service role key no navegador ou em repositorios.
+
+## Executar
+
+Requer Node.js 22 ou superior (versao exigida pelo cliente Supabase utilizado).
+
+```sh
+npm install
+npm start
+```
+
+Abra `http://localhost:3000`. Para executar os testes automatizados, rode `npm test`. O endpoint `GET /api/health` confirma que o processo web esta respondendo; ele nao substitui uma verificacao de conexao com o banco.
+
+## Escopo implementado
+
+- Login e sessao Supabase, layout responsivo com navegacao.
+- Cadastro, edicao, desativacao e busca de veiculos.
+- Lancamentos de abastecimento com filtros, total editavel, validacao de quilometragem e consumo entre tanques cheios.
+- Lancamentos e historico de manutencoes com tipos padrao e filtros.
+- Dashboard com comparativo mensal, indicadores, graficos de custos e ranking por gasto total ou custo por km.
+- Relatorio mensal por veiculo com quilometragem, intervalos entre tanques cheios (dias, km, litros, valor e km/L), combustivel, manutencao e custo por km.
+- Acesso aos dados isolado por usuario; endpoints autenticados e chaves privadas mantidas no servidor.
+
+## Testes, publicacao e backup
+
+- `npm test` executa os testes deterministas dos calculos de consumo, totais mensais, quilometragem, ranking e limites de mes.
+- A API aplica cabecalhos HTTP de seguranca, politica CSP e limite de 10 tentativas de login por IP a cada 15 minutos. A chave service role permanece apenas no backend.
+- Publique o servidor Node em um host com HTTPS e Node.js 22+, configure as variaveis de ambiente do `.env.example` no gerenciador de secrets do host e execute `npm start`. Nao publique `.env`.
+- Se o host estiver atras de proxy reverso, defina `TRUST_PROXY_HOPS` para a quantidade exata de proxies confiaveis; deixe `0` quando nao houver proxy.
+- Configure o Supabase para exigir HTTPS, mantenha usuarios individuais e revise as politicas RLS antes da entrada em producao.
+- Para backup manual no Windows: instale o PostgreSQL client tools compativel, defina `SUPABASE_DB_URL` no ambiente (nao no repositorio) e execute `.\scripts\backup.ps1`. O arquivo custom `.dump` e gravado em `backups\`, ignorado pelo Git.
+- Agende o backup de acordo com o RPO da operacao, armazene a copia fora do servidor e teste periodicamente a restauracao com `pg_restore` em um projeto de homologacao.
+- Antes da publicacao, valide login, cadastro, lancamentos, filtros, calculos e layout em celular usando uma conta e um mes de dados de homologacao.
+
+Esta implementacao nao foi conectada a um projeto Supabase real nem publicada em um host, pois isso requer as credenciais e a escolha do ambiente de producao.
