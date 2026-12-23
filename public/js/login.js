@@ -1,4 +1,4 @@
-const loginToken = localStorage.getItem(Frota.tokenKey);
+const loginToken = localStorage.getItem(Frota.tokenKey) ?? null;
 if (loginToken) {
   api('/api/auth/me')
     .then(() => window.location.replace('/dashboard.html'))
@@ -12,7 +12,7 @@ form.addEventListener('submit', async (event) => {
 
   const button = event.currentTarget.querySelector('button[type=submit]');
   button.disabled = true;
-  
+
   document.getElementById('login-error').classList.add('d-none');
   try {
     const result = await api('/api/auth/login', {
