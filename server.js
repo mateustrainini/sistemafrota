@@ -3,7 +3,7 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
-const api = require('./api');
+const api = require('./backend');
 
 const app = express();
 app.disable('x-powered-by');
@@ -46,4 +46,8 @@ app.use((error, req, res, next) => {
 });
 
 const port = Number(process.env.PORT) || 3000;
-app.listen(port, () => console.log(`Sistema de frota disponivel em http://localhost:${port}`));
+if (require.main === module) {
+  app.listen(port, () => console.log(`Sistema de frota disponivel em http://localhost:${port}`));
+}
+
+module.exports = app;
