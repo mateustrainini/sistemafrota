@@ -10,7 +10,7 @@ const {
 } = require('../helpers');
 
 async function list(req, res) {
-  let query = db.from('veiculos').select('*').eq('user_id', req.user.id).order('placa');
+  let query = db.from('veiculos').select('*').order('placa');
   if (req.query.busca) query = query.ilike('placa', `%${String(req.query.busca).replace(/[%_*]/g, '')}%`);
   res.json(resultOrThrow(await query));
 }

@@ -94,16 +94,34 @@ create table if not exists public.manutencoes (
   criado_em timestamptz not null default now()
 );
 
+create table if not exists public.motoristas (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  nome text not null,
+  cpf text not null,
+  cnh text not null default '',
+  categoria text not null default '',
+  telefone text not null default '',
+  email text not null default '',
+  validade_cnh date,
+  ativo boolean not null default true,
+  criado_em timestamptz not null default now(),
+  unique (user_id, cpf)
+);
+
 create index if not exists abastecimentos_user_veiculo_data_idx
   on public.abastecimentos (user_id, veiculo_id, data);
 create index if not exists manutencoes_user_veiculo_data_idx
   on public.manutencoes (user_id, veiculo_id, data);
+create index if not exists motoristas_user_nome_idx
+  on public.motoristas (user_id, nome);
 
 alter table public.perfis enable row level security;
 alter table public.veiculos enable row level security;
 alter table public.abastecimentos enable row level security;
 alter table public.tipos_manutencao enable row level security;
 alter table public.manutencoes enable row level security;
+alter table public.motoristas enable row level security;
 
 drop policy if exists perfis_proprio on public.perfis;
 create policy perfis_proprio on public.perfis
@@ -142,3 +160,7 @@ create policy manutencoes_proprias on public.manutencoes
         and (tipos_manutencao.user_id is null or tipos_manutencao.user_id = auth.uid())
     )
   );
+
+drop policy if exists motoristas_proprios on public.motoristas;
+create policy motoristas_proprios on public.motoristas
+  for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);

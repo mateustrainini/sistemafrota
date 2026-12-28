@@ -8,6 +8,7 @@ const monthlyReport = require('./routes/reports-monthly');
 const vehicles = require('./routes/vehicles');
 const fuel = require('./routes/fuel');
 const maintenance = require('./routes/maintenance');
+const drivers = require('./routes/drivers');
 
 const router = express.Router();
 
@@ -43,6 +44,11 @@ router.get('/tipos-manutencao', asyncRoute(maintenance.listTypes));
 router.get('/manutencoes', asyncRoute(maintenance.list));
 router.post('/manutencoes', asyncRoute(maintenance.create));
 router.put('/manutencoes/:id', asyncRoute(maintenance.update));
+
+// ======== MOTORISTAS ===========
+router.get('/motoristas', asyncRoute(drivers.list));
+router.post('/motoristas', asyncRoute(drivers.create));
+router.put('/motoristas/:id', asyncRoute(drivers.update));
 
 router.use((req, res) => res.status(404).json({ error: 'Rota da API nao encontrada.' }));
 

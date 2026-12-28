@@ -2,6 +2,7 @@ const TOKEN_KEY = 'frota_access_token';
 const state = {
   user: null,
   vehicles: [],
+  drivers: [],
   maintenanceTypes: [],
   rows: { vehicles: [], fuel: [], maintenance: [] },
   report: null,

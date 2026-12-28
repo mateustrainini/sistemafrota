@@ -1,0 +1,80 @@
+const { db } = require('../clients');
+const { fail, resultOrThrow, text, uuid, dateValue } = require('../helpers');
+
+function normalizeCpf(value) {
+  const cpf = String(value || '').replace(/\D/g, '');
+  if (!/^\d{11}$/.test(cpf) || /^(\d)\1{10}$/.test(cpf)) {
+    fail(400, 'Informe um CPF válido.');
+  }
+  let sum = 0;
+  for (let i = 0; i < 9; i += 1) sum += Number(cpf[i]) * (10 - i);
+  let digit = (sum * 10) % 11;
+  if (digit === 10) digit = 0;
+  if (digit !== Number(cpf[9])) fail(400, 'Informe um CPF válido.');
+  sum = 0;
+  for (let i = 0; i < 10; i += 1) sum += Number(cpf[i]) * (11 - i);
+  digit = (sum * 10) % 11;
+  if (digit === 10) digit = 0;
+  if (digit !== Number(cpf[10])) fail(400, 'Informe um CPF válido.');
+  return cpf;
+}
+
+function normalizeCnh(value) {
+  const cnh = typeof value === 'string' ? value.replace(/\D/g, '') : '';
+  if (cnh && !/^\d{11}$/.test(cnh)) fail(400, 'Informe uma CNH válida com 11 números.');
+  return cnh;
+}
+
+function normalizeCategory(value) {
+  const category = typeof value === 'string' ? value.toUpperCase().replace(/\s/g, '') : '';
+  if (category && !/^[ABCDE]+(?:\+[ABCDE]+)?$/.test(category)) {
+    fail(400, 'Categoria da CNH inválida.');
+  }
+  return category;
+}
+
+function readDriver(body) {
+  const categoria = normalizeCategory(body.categoria);
+  const validade = body.validade_cnh ? dateValue(body.validade_cnh) : null;
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase().slice(0, 160) : '';
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    fail(400, 'Informe um e-mail válido.');
+  }
+  return {
+    nome: text(body.nome, 'Nome', 160),
+    cpf: normalizeCpf(body.cpf),
+    cnh: normalizeCnh(body.cnh),
+    categoria,
+    telefone: typeof body.telefone === 'string' ? body.telefone.replace(/\D/g, '').slice(0, 20) : '',
+    email,
+    validade_cnh: validade,
+    ativo: body.ativo !== false
+  };
+}
+
+async function list(req, res) {
+  let query = db.from('motoristas').select('*').eq('user_id', req.user.id).order('nome');
+  if (req.query.busca) {
+    const search = String(req.query.busca).replace(/[%_*]/g, '').trim();
+    if (search) query = query.or(`nome.ilike.%${search}%,cpf.ilike.%${search}%`);
+  }
+  res.json(resultOrThrow(await query));
+}
+
+async function create(req, res) {
+  const payload = { user_id: req.user.id, ...readDriver(req.body) };
+  res.status(201).json(resultOrThrow(await db.from('motoristas').insert(payload).select().single()));
+}
+
+async function update(req, res) {
+  const id = uuid(req.params.id, 'Motorista');
+  const payload = readDriver(req.body);
+  payload.ativo = req.body.ativo === true;
+  const existing = resultOrThrow(await db.from('motoristas').select('id')
+    .eq('id', id).eq('user_id', req.user.id).maybeSingle());
+  if (!existing) fail(404, 'Motorista nao encontrado.');
+  res.json(resultOrThrow(await db.from('motoristas').update(payload)
+    .eq('id', id).eq('user_id', req.user.id).select().single()));
+}
+
+module.exports = { list, create, update };

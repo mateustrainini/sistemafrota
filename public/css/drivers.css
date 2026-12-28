@@ -1,0 +1,36 @@
+#view-drivers .search-wrap {
+  align-items: center;
+  display: flex;
+  gap: 7px;
+  position: relative;
+  width: 235px;
+}
+
+#view-drivers .search-wrap > span {
+  color: var(--text-secondary);
+  font-size: 21px;
+  left: 11px;
+  position: absolute;
+  top: 1px;
+}
+
+#view-drivers .search-wrap .form-control {
+  padding-left: 34px;
+}
+
+.driver-name {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.driver-sub {
+  color: var(--text-secondary);
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+@media (max-width: 575.98px) {
+  #view-drivers .search-wrap {
+    width: 100%;
+  }
+}

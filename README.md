@@ -27,7 +27,9 @@ Abra `http://localhost:3000`. Para executar os testes automatizados, rode `npm t
 ## Escopo implementado
 
 - Login e sessao Supabase, layout responsivo com navegacao.
-- Cadastro, edicao, desativacao e busca de veiculos.
+- Cadastro, edicao, desativacao e busca de veiculos e motoristas.
+- Tela de Motoristas com cadastro de nome, CPF, CNH, categoria, telefone, e-mail, validade da CNH e status.
+- API protegida para listagem, cadastro e atualizacao de motoristas em `/api/motoristas`.
 - Lancamentos de abastecimento com filtros, total editavel, validacao de quilometragem e consumo entre tanques cheios.
 - Lancamentos e historico de manutencoes com tipos padrao e filtros.
 - Dashboard com comparativo mensal, indicadores, graficos de custos e ranking por gasto total ou custo por km.
