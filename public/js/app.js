@@ -85,7 +85,7 @@ function percentChange(current, previous) {
 async function requireAuth() {
   if (!localStorage.getItem(TOKEN_KEY)) {
     window.location.replace('/login.html');
-    throw new Error('Sessao ausente.');
+    throw new Error('Sessão ausente.');
   }
   const user = await api('/api/auth/me');
   state.user = user;
