@@ -15,16 +15,16 @@ module.exports = async function monthlyReport(req, res) {
   const endDate = monthEnd(month);
   const vehicles = resultOrThrow(await db.from('veiculos')
     .select('id, placa, marca, modelo, km_inicial')
-    .eq('user_id', req.user.id).order('placa'));
+    .order('placa'));
 
   const [fuel, maintenance] = await Promise.all([
     fetchAllPages((from, to) => db.from('abastecimentos')
       .select('id, veiculo_id, data, km, litros, valor_total, tanque_cheio, criado_em')
-      .eq('user_id', req.user.id).gte('data', trendStart).lte('data', endDate)
+      .gte('data', trendStart).lte('data', endDate)
       .order('data').order('criado_em').range(from, to)),
     fetchAllPages((from, to) => db.from('manutencoes')
       .select('id, veiculo_id, data, km, custo, criado_em')
-      .eq('user_id', req.user.id).gte('data', trendStart).lte('data', endDate)
+      .gte('data', trendStart).lte('data', endDate)
       .order('data').order('criado_em').range(from, to))
   ]);
   const baselines = {};
