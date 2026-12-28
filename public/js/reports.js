@@ -43,10 +43,10 @@ function renderReport(report) {
   document.getElementById('report-empty').classList.toggle('d-none', report.vehicles.length > 0);
   document.getElementById('report-rows').closest('table').classList.toggle('d-none', report.vehicles.length === 0);
   const totalChange = percentChange(summary.total_cost, report.previous.total_cost);
-  const changeText = totalChange == null ? 'sem base de comparacao no mes anterior'
-    : totalChange === 0 ? 'sem variacao no gasto total'
+  const changeText = totalChange == null ? 'sem base de comparação no mês anterior'
+    : totalChange === 0 ? 'sem variação no gasto total'
       : `${totalChange > 0 ? 'aumento' : 'reducao'} de ${quantity.format(Math.abs(totalChange))}% no gasto total`;
-  document.getElementById('month-comparison').innerHTML = `Comparativo com ${monthLabel(report.previous_month, { month: 'long', year: 'numeric' })}: <strong>${changeText}</strong>. Combustivel: ${money.format(summary.fuel_cost)} (anterior ${money.format(report.previous.fuel_cost)}); manutencao: ${money.format(summary.maintenance_cost)} (anterior ${money.format(report.previous.maintenance_cost)}).`;
+  document.getElementById('month-comparison').innerHTML = `Comparativo com ${monthLabel(report.previous_month, { month: 'long', year: 'numeric' })}: <strong>${changeText}</strong>. Combustível: ${money.format(summary.fuel_cost)} (anterior ${money.format(report.previous.fuel_cost)}); manutenção: ${money.format(summary.maintenance_cost)} (anterior ${money.format(report.previous.maintenance_cost)}).`;
 }
 
 document.getElementById('report-month').addEventListener('change', loadReport);

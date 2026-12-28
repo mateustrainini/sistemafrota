@@ -47,7 +47,7 @@ function toast(message, isError = false) {
   node.className = 'toast align-items-center show';
   node.setAttribute('role', 'status');
   node.innerHTML = `<div class="d-flex"><div class="toast-body">${esc(message)}</div><button type="button" class="btn-close me-3 m-auto" aria-label="Fechar"></button></div>`;
-  if (isError) node.style.borderLeft = '3px solid #d6534a';
+  if (isError) node.style.borderLeft = '3px solid #DC5B62';
   node.querySelector('button').addEventListener('click', () => node.remove());
   document.getElementById('toast-container').append(node);
   window.setTimeout(() => node.remove(), 4500);
@@ -89,8 +89,9 @@ async function requireAuth() {
   }
   const user = await api('/api/auth/me');
   state.user = user;
-  const email = document.getElementById('user-email');
-  if (email) email.textContent = user.email || '';
+  document.querySelectorAll('.user-email').forEach((email) => {
+    email.textContent = user.email || '';
+  });
   const date = document.getElementById('today-label');
   if (date) date.textContent = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full' }).format(new Date());
   return user;

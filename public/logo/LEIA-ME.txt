@@ -1,0 +1,22 @@
+FAIXO — IDENTIDADE VISUAL CORRIGIDA
+
+Esta versão foi reconstruída a partir da imagem de referência enviada pelo usuário em 28/12/2026. O símbolo corresponde ao F geométrico de três faixas sobrepostas nas cores terracota, verde campo e azul profundo.
+
+Arquivos:
+- logo-horizontal.svg: logo colorida com assinatura
+- logo-horizontal-negativa.svg: aplicação com fundo escuro
+- logo-horizontal-negativa-transparente.svg: versão negativa transparente para fundos escuros
+- logo-horizontal-mono.svg: versão monocromática
+- simbolo.svg: símbolo colorido
+- simbolo-mono.svg: símbolo monocromático
+- simbolo-negativo.svg: símbolo branco
+- simbolo-reduzido.svg: símbolo para aplicações pequenas
+- app-icon.svg / app-icon-512.png: ícone de aplicativo
+- favicon.svg / favicon-32.png: favicon
+- simbolo.png / logo-horizontal.png: versões rasterizadas
+- apresentacao.png: prancha de identidade
+
+Paleta aproximada extraída/reconstruída da referência: azul profundo #25334D (base de marca #17283D), verde campo #9BBA9A, terracota #D9AD72, azul aço #31536B, fundo #F3F2ED.
+Tipografia sugerida: Manrope para títulos e nome; Inter para textos.
+
+Os arquivos SVG são vetoriais e editáveis. O lettering FAIXO permanece como texto para facilitar a edição.

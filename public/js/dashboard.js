@@ -14,13 +14,13 @@ async function loadDashboard() {
 }
 
 function variationMarkup(current, previous, metricKey) {
-  if (current == null || previous == null) return '<span>Sem base de comparacao</span>';
+  if (current == null || previous == null) return '<span>Sem base de comparação</span>';
   const change = percentChange(Number(current || 0), Number(previous || 0));
-  if (change == null) return '<span>Novo neste mes</span>';
-  if (change === 0) return '<span>Sem variacao vs. mes anterior</span>';
+  if (change == null) return '<span>Novo neste mês</span>';
+  if (change === 0) return '<span>Sem variação vs. mês anterior</span>';
   const costMetric = ['fuel_cost', 'maintenance_cost', 'cost_per_km'].includes(metricKey);
   const className = (costMetric ? change < 0 : change > 0) ? 'positive' : 'negative';
-  return `<span class="${className}">${change > 0 ? '+' : ''}${quantity.format(change)}%</span> vs. mes anterior`;
+  return `<span class="${className}">${change > 0 ? '+' : ''}${quantity.format(change)}%</span> vs. mês anterior`;
 }
 
 function renderDashboard() {
@@ -51,14 +51,14 @@ function renderCharts(report) {
     data: {
       labels: vehicles.map((vehicle) => vehicle.placa),
       datasets: [
-        { label: 'Combustivel', data: vehicles.map((vehicle) => vehicle.fuel_cost), backgroundColor: '#4d79ef', borderRadius: 4, maxBarThickness: 26 },
-        { label: 'Manutencao', data: vehicles.map((vehicle) => vehicle.maintenance_cost), backgroundColor: '#9ab4fa', borderRadius: 4, maxBarThickness: 26 }
+        { label: 'Combustível', data: vehicles.map((vehicle) => vehicle.fuel_cost), backgroundColor: '#17283D', borderRadius: 4, maxBarThickness: 26 },
+        { label: 'Manutenção', data: vehicles.map((vehicle) => vehicle.maintenance_cost), backgroundColor: '#C58B68', borderRadius: 4, maxBarThickness: 26 }
       ]
     },
     options: {
       indexAxis: 'y', maintainAspectRatio: false, responsive: true,
       scales: {
-        x: { stacked: true, beginAtZero: true, grid: { color: '#edf0f5' }, ticks: { callback: (value) => money.format(value), font: { size: 9 } } },
+        x: { stacked: true, beginAtZero: true, grid: { color: '#E1E5E8' }, ticks: { callback: (value) => money.format(value), font: { size: 9 } } },
         y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } }
       },
       plugins: { legend: { position: 'bottom', labels: { boxWidth: 9, boxHeight: 9, usePointStyle: true, font: { size: 10 } } } }
@@ -70,7 +70,7 @@ function renderCharts(report) {
       labels: report.trend.map((entry) => monthLabel(entry.month)),
       datasets: [{
         label: 'Gasto total', data: report.trend.map((entry) => entry.total_cost),
-        borderColor: '#356cf6', backgroundColor: 'rgba(53,108,246,.11)', fill: true,
+        borderColor: '#31536B', backgroundColor: 'rgba(49,83,107,.12)', fill: true,
         tension: .35, pointRadius: 3, pointHoverRadius: 5
       }]
     },
@@ -78,7 +78,7 @@ function renderCharts(report) {
       maintainAspectRatio: false, responsive: true,
       scales: {
         x: { grid: { display: false }, ticks: { font: { size: 9 } } },
-        y: { beginAtZero: true, grid: { color: '#edf0f5' }, ticks: { callback: (value) => money.format(value), font: { size: 9 } } }
+        y: { beginAtZero: true, grid: { color: '#E1E5E8' }, ticks: { callback: (value) => money.format(value), font: { size: 9 } } }
       },
       plugins: { legend: { display: false } }
     }
