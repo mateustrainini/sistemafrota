@@ -47,18 +47,18 @@ async function update(req, res) {
   };
   if (!['caminhao', 'carro', 'utilitario'].includes(payload.tipo)) fail(400, 'Tipo de veiculo invalido.');
   const existing = resultOrThrow(await db.from('veiculos').select('id')
-    .eq('id', id).eq('user_id', req.user.id).maybeSingle());
+    .eq('id', id).maybeSingle());
   if (!existing) fail(404, 'Veiculo nao encontrado.');
   const fuelReadings = resultOrThrow(await db.from('abastecimentos').select('km')
-    .eq('user_id', req.user.id).eq('veiculo_id', id));
+    .eq('veiculo_id', id));
   const maintenanceReadings = resultOrThrow(await db.from('manutencoes').select('km')
-    .eq('user_id', req.user.id).eq('veiculo_id', id));
+    .eq('veiculo_id', id));
   if ([...fuelReadings, ...maintenanceReadings]
     .some((entry) => Number(entry.km) < payload.km_inicial)) {
     fail(400, 'A quilometragem inicial nao pode superar um lancamento ja registrado.');
   }
   res.json(resultOrThrow(await db.from('veiculos').update(payload)
-    .eq('id', id).eq('user_id', req.user.id).select().single()));
+    .eq('id', id).select().single()));
 }
 
 module.exports = { list, create, update };

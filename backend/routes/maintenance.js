@@ -12,13 +12,13 @@ const {
 
 async function listTypes(req, res) {
   res.json(resultOrThrow(await db.from('tipos_manutencao').select('id, nome')
-    .eq('ativo', true).or(`user_id.is.null,user_id.eq.${req.user.id}`).order('nome')));
+    .eq('ativo', true).or(`user_id.is.null`).order('nome')));
 }
 
 async function list(req, res) {
   let query = db.from('manutencoes')
     .select('*, tipo:tipos_manutencao(nome), veiculo:veiculos(placa, modelo)')
-    .eq('user_id', req.user.id).order('data', { ascending: false });
+    .order('data', { ascending: false });
   query = queryFilters(req.query, query);
   if (req.query.tipo_id) query = query.eq('tipo_id', number(req.query.tipo_id, 'Tipo', 1, true));
   res.json(resultOrThrow(await query));
@@ -40,8 +40,8 @@ async function update(req, res) {
   await validateMaintenanceType(req.user.id, payload.tipo_id);
   await validateMileage(req.user.id, vehicleId, payload.data, payload.km, 'manutencoes', id);
   const updated = resultOrThrow(await db.from('manutencoes').update({ ...payload, veiculo_id: vehicleId })
-    .eq('id', id).eq('user_id', req.user.id).select().maybeSingle());
-  if (!updated) fail(404, 'Manutencao nao encontrada.');
+    .eq('id', id).select().maybeSingle());
+  if (!updated) fail(404, 'Manutenção nao encontrada.');
   res.json(updated);
 }
 

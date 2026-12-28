@@ -53,7 +53,7 @@ function readDriver(body) {
 }
 
 async function list(req, res) {
-  let query = db.from('motoristas').select('*').eq('user_id', req.user.id).order('nome');
+  let query = db.from('motoristas').select('*').order('nome');
   if (req.query.busca) {
     const search = String(req.query.busca).replace(/[%_*]/g, '').trim();
     if (search) query = query.or(`nome.ilike.%${search}%,cpf.ilike.%${search}%`);
@@ -71,10 +71,10 @@ async function update(req, res) {
   const payload = readDriver(req.body);
   payload.ativo = req.body.ativo === true;
   const existing = resultOrThrow(await db.from('motoristas').select('id')
-    .eq('id', id).eq('user_id', req.user.id).maybeSingle());
+    .eq('id', id).maybeSingle());
   if (!existing) fail(404, 'Motorista nao encontrado.');
   res.json(resultOrThrow(await db.from('motoristas').update(payload)
-    .eq('id', id).eq('user_id', req.user.id).select().single()));
+    .eq('id', id).select().single()));
 }
 
 module.exports = { list, create, update };

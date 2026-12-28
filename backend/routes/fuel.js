@@ -10,7 +10,7 @@ const {
 const { calculateFuelConsumption } = require('../../lib/fleet-calculations');
 
 async function list(req, res) {
-  let query = db.from('abastecimentos').select('*').eq('user_id', req.user.id)
+  let query = db.from('abastecimentos').select('*')
     .order('data', { ascending: true }).order('id', { ascending: true });
   query = queryFilters(req.query, query);
   const rows = resultOrThrow(await query);
@@ -18,11 +18,11 @@ async function list(req, res) {
   let allFuel = [];
   if (req.query.veiculo_id) {
     allFuel = resultOrThrow(await db.from('abastecimentos').select('id, data, km, litros, valor_total, tanque_cheio, criado_em')
-      .eq('user_id', req.user.id).eq('veiculo_id', uuid(req.query.veiculo_id, 'Veiculo'))
+      .eq('veiculo_id', uuid(req.query.veiculo_id, 'Veiculo'))
       .order('data').order('criado_em'));
   } else if (vehicleIds.length) {
     allFuel = resultOrThrow(await db.from('abastecimentos').select('id, veiculo_id, data, km, litros, valor_total, tanque_cheio, criado_em')
-      .eq('user_id', req.user.id).order('data').order('criado_em'));
+      .order('data').order('criado_em'));
   }
   const consumption = calculateFuelConsumption(allFuel);
   res.json(rows.map((row) => ({
@@ -45,7 +45,7 @@ async function update(req, res) {
   const payload = readFuel(req.body);
   await validateMileage(req.user.id, vehicleId, payload.data, payload.km, 'abastecimentos', id);
   const updated = resultOrThrow(await db.from('abastecimentos').update({ ...payload, veiculo_id: vehicleId })
-    .eq('id', id).eq('user_id', req.user.id).select().maybeSingle());
+    .eq('id', id).select().maybeSingle());
   if (!updated) fail(404, 'Abastecimento nao encontrado.');
   res.json(updated);
 }
