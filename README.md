@@ -10,6 +10,7 @@ Aplicacao web para cadastrar veiculos, abastecimentos e manutencoes. A interface
    - `SUPABASE_URL`
    - `SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
+   - `DRIVER_DEFAULT_PASSWORD`: senha inicial compartilhada pelos novos motoristas (8 a 128 caracteres); configure uma senha forte e mantenha-a privada.
 
 Nunca use ou publique a service role key no navegador ou em repositorios.
 
@@ -29,7 +30,8 @@ Abra `http://localhost:3000`. Para executar os testes automatizados, rode `npm t
 - Login e sessao Supabase, layout responsivo com navegacao.
 - Cadastro, edicao, desativacao e busca de veiculos e motoristas.
 - Tela de Motoristas com cadastro de nome, CPF, CNH, categoria, telefone, e-mail, validade da CNH e status.
-- API protegida para listagem, cadastro e atualizacao de motoristas em `/api/motoristas`.
+- A criação de motorista também cria um usuário confirmado no Supabase Auth com `DRIVER_DEFAULT_PASSWORD`; os dados ficam no registro correspondente de `perfis` (`tipo = 200`), identificado pelo mesmo UUID do usuário.
+- API protegida para listagem, cadastro e atualizacao de motoristas em `/api/motoristas`; exclusões removem a conta Auth e seu perfil associado.
 - Lancamentos de abastecimento com filtros, total editavel, validacao de quilometragem e consumo entre tanques cheios.
 - Lancamentos e historico de manutencoes com tipos padrao e filtros.
 - Dashboard com comparativo mensal, indicadores, graficos de custos e ranking por gasto total ou custo por km.

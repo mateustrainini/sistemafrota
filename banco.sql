@@ -2,8 +2,26 @@ create table if not exists public.perfis (
   id uuid primary key references auth.users(id) on delete cascade,
   nome text not null,
   email text not null,
+  tipo integer,
+  cpf text,
+  cnh text not null default '',
+  categoria text not null default '',
+  telefone text not null default '',
+  validade_cnh date,
+  ativo boolean not null default true,
   criado_em timestamptz not null default now()
 );
+
+alter table public.perfis add column if not exists tipo integer;
+alter table public.perfis add column if not exists cpf text;
+alter table public.perfis add column if not exists cnh text not null default '';
+alter table public.perfis add column if not exists categoria text not null default '';
+alter table public.perfis add column if not exists telefone text not null default '';
+alter table public.perfis add column if not exists validade_cnh date;
+alter table public.perfis add column if not exists ativo boolean not null default true;
+
+create unique index if not exists perfis_motoristas_cpf_idx
+  on public.perfis (cpf) where tipo = 200 and cpf is not null;
 
 create or replace function public.criar_perfil_usuario()
 returns trigger
@@ -94,34 +112,16 @@ create table if not exists public.manutencoes (
   criado_em timestamptz not null default now()
 );
 
-create table if not exists public.motoristas (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete cascade,
-  nome text not null,
-  cpf text not null,
-  cnh text not null default '',
-  categoria text not null default '',
-  telefone text not null default '',
-  email text not null default '',
-  validade_cnh date,
-  ativo boolean not null default true,
-  criado_em timestamptz not null default now(),
-  unique (user_id, cpf)
-);
-
 create index if not exists abastecimentos_user_veiculo_data_idx
   on public.abastecimentos (user_id, veiculo_id, data);
 create index if not exists manutencoes_user_veiculo_data_idx
   on public.manutencoes (user_id, veiculo_id, data);
-create index if not exists motoristas_user_nome_idx
-  on public.motoristas (user_id, nome);
 
 alter table public.perfis enable row level security;
 alter table public.veiculos enable row level security;
 alter table public.abastecimentos enable row level security;
 alter table public.tipos_manutencao enable row level security;
 alter table public.manutencoes enable row level security;
-alter table public.motoristas enable row level security;
 
 drop policy if exists perfis_proprio on public.perfis;
 create policy perfis_proprio on public.perfis
@@ -138,8 +138,4 @@ create policy tipos_manutencao_proprios on public.tipos_manutencao
   for all to authenticated using (true) with check (true);
 drop policy if exists manutencoes_proprias on public.manutencoes;
 create policy manutencoes_proprias on public.manutencoes
-  for all to authenticated using (true) with check (true);
-
-drop policy if exists motoristas_proprios on public.motoristas;
-create policy motoristas_proprios on public.motoristas
   for all to authenticated using (true) with check (true);

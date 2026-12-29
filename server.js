@@ -36,12 +36,12 @@ app.use('/api', api);
 
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
-  if (error.code === '23505') return res.status(409).json({ error: 'Ja existe um registro com esses dados.' });
-  if (error.code === '23503') return res.status(400).json({ error: 'O veiculo ou tipo informado nao existe.' });
+  if (error.code === '23505') return res.status(409).json({ error: 'Já existe um registro com esses dados.' });
+  if (error.code === '23503') return res.status(400).json({ error: 'O veículo ou tipo informado não existe.' });
   const status = error.status || 500;
   if (status >= 500) console.error(error);
   return res.status(status).json({
-    error: status >= 500 ? 'Erro interno ao processar a solicitacao.' : error.message
+    error: status >= 500 ? 'Erro interno ao processar a solicitação.' : error.message
   });
 });
 

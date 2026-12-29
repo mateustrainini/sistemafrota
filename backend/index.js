@@ -48,7 +48,7 @@ router.post('/manutencoes', asyncRoute(maintenance.create));
 router.put('/manutencoes/:id', asyncRoute(maintenance.update));
 router.delete('/manutencoes/:id', asyncRoute(maintenance.remove));
 
-// ======== MOTORISTAS ===========
+// ======== PERFIS ===========
 router.get('/motoristas', asyncRoute(drivers.list));
 router.post('/motoristas', asyncRoute(drivers.create));
 router.put('/motoristas/:id', asyncRoute(drivers.update));

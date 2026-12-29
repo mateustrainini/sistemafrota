@@ -32,7 +32,7 @@ function openDriverForm(record = null) {
     field('CNH', 'cnh', val('cnh'), 'text', { col: 'col-sm-6', extra: ' maxlength="11" inputmode="numeric"', required: false }),
     field('Categoria', 'categoria', val('categoria'), 'text', { col: 'col-sm-4', extra: ' maxlength="10" placeholder="AB"', required: false }),
     field('Telefone', 'telefone', val('telefone'), 'tel', { col: 'col-sm-4', extra: ' maxlength="20"', required: false }),
-    field('E-mail', 'email', val('email'), 'email', { col: 'col-sm-4', extra: ' maxlength="160"', required: false }),
+    field('E-mail', 'email', val('email'), 'email', { col: 'col-sm-4', extra: ' maxlength="160"' }),
     field('Validade da CNH', 'validade_cnh', val('validade_cnh'), 'date', { col: 'col-sm-6', required: false }),
     edit ? `<div class="col-sm-6"><label class="form-label">Status</label><select class="form-select" name="ativo"><option value="true"${selected(String(val('ativo')), 'true')}>Ativo</option><option value="false"${selected(String(val('ativo')), 'false')}>Inativo</option></select></div>` : ''
   ].join('');
