@@ -29,7 +29,7 @@ function renderMaintenance() {
   const rows = state.rows.maintenance;
   document.getElementById('maintenance-count').textContent = `${rows.length} ${rows.length === 1 ? 'registro' : 'registros'}`;
   document.getElementById('maintenance-rows').innerHTML = rows.map((row) => `
-    <tr><td>${formatDate(row.data)}</td><td><span class="vehicle-name">${esc(row.veiculo && row.veiculo.placa)}</span></td><td><div class="vehicle-name">${esc(row.tipo && row.tipo.nome)}</div><div class="vehicle-sub">${esc(row.descricao)}</div></td><td>${esc(row.local || '—')}</td><td>${quantity.format(Number(row.km))}</td><td>${money.format(Number(row.custo))}</td><td class="text-end"><button class="table-action" data-edit="maintenance" data-id="${esc(row.id)}">Editar</button></td></tr>`).join('');
+    <tr><td>${formatDate(row.data)}</td><td><span class="vehicle-name">${esc(row.veiculo && row.veiculo.placa)}</span></td><td><div class="vehicle-name">${esc(row.tipo && row.tipo.nome)}</div><div class="vehicle-sub">${esc(row.descricao)}</div></td><td>${esc(row.local || '—')}</td><td>${quantity.format(Number(row.km))}</td><td>${money.format(Number(row.custo))}</td><td class="text-end"><button class="table-action" data-delete="maintenance" data-id="${esc(row.id)}" aria-label="Excluir manutenção de ${formatDate(row.data)}">Excluir</button><button class="table-action" data-edit="maintenance" data-id="${esc(row.id)}">Editar</button></td></tr>`).join('');
   document.getElementById('maintenance-empty').classList.toggle('d-none', rows.length > 0);
   document.getElementById('maintenance-rows').closest('table').classList.toggle('d-none', rows.length === 0);
 }

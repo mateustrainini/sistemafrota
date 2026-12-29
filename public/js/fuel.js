@@ -24,7 +24,19 @@ function renderFuel() {
   document.getElementById('fuel-count').textContent = `${rows.length} ${rows.length === 1 ? 'registro' : 'registros'}`;
   document.getElementById('fuel-rows').innerHTML = rows.map((row) => {
     const vehicle = state.vehicles.find((item) => item.id === row.veiculo_id);
-    return `<tr><td>${formatDate(row.data)}</td><td><span class="vehicle-name">${esc(vehicle ? vehicle.placa : '—')}</span></td><td>${quantity.format(Number(row.km))}</td><td>${quantity.format(Number(row.litros))} L${row.tanque_cheio ? ' <span class="status-badge">Cheio</span>' : ''}</td><td>${money.format(Number(row.valor_total))}</td><td>${row.km_l == null ? '—' : `${quantity.format(Number(row.km_l))} km/L`}</td><td class="text-end"><button class="table-action" data-edit="fuel" data-id="${esc(row.id)}">Editar</button></td></tr>`;
+    return `<tr>
+              <td>${formatDate(row.data)}</td>
+              <td>
+                <span class="vehicle-name">${esc(vehicle ? vehicle.placa : '—')}</span>
+              </td>
+              <td>${quantity.format(Number(row.km))}</td>
+              <td>${quantity.format(Number(row.litros))} L${row.tanque_cheio ? ' <span class="status-badge">Cheio</span>' : ''}</td>
+              <td>${money.format(Number(row.valor_total))}</td><td>${row.km_l == null ? '—' : `${quantity.format(Number(row.km_l))} km/L`}</td>
+              <td class="text-end">
+                <button class="table-action" data-delete="fuel" data-id="${esc(row.id)}" aria-label="Excluir abastecimento de ${formatDate(row.data)}">Excluir</button>
+                <button class="table-action" data-edit="fuel" data-id="${esc(row.id)}">Editar</button>
+              </td>
+            </tr>`;
   }).join('');
   document.getElementById('fuel-empty').classList.toggle('d-none', rows.length > 0);
   document.getElementById('fuel-rows').closest('table').classList.toggle('d-none', rows.length === 0);

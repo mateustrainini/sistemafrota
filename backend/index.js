@@ -30,6 +30,7 @@ router.get('/auth/me', auth.currentUser);
 router.get('/veiculos', asyncRoute(vehicles.list));
 router.post('/veiculos', asyncRoute(vehicles.create));
 router.put('/veiculos/:id', asyncRoute(vehicles.update));
+router.delete('/veiculos/:id', asyncRoute(vehicles.remove));
 
 // ======== RELATÓRIO ===========
 router.get('/relatorios/mensal', asyncRoute(monthlyReport));
@@ -38,17 +39,20 @@ router.get('/relatorios/mensal', asyncRoute(monthlyReport));
 router.get('/abastecimentos', asyncRoute(fuel.list));
 router.post('/abastecimentos', asyncRoute(fuel.create));
 router.put('/abastecimentos/:id', asyncRoute(fuel.update));
+router.delete('/abastecimentos/:id', asyncRoute(fuel.remove));
 
 // ======== MANUTENÇÃO ===========
 router.get('/tipos-manutencao', asyncRoute(maintenance.listTypes));
 router.get('/manutencoes', asyncRoute(maintenance.list));
 router.post('/manutencoes', asyncRoute(maintenance.create));
 router.put('/manutencoes/:id', asyncRoute(maintenance.update));
+router.delete('/manutencoes/:id', asyncRoute(maintenance.remove));
 
 // ======== MOTORISTAS ===========
 router.get('/motoristas', asyncRoute(drivers.list));
 router.post('/motoristas', asyncRoute(drivers.create));
 router.put('/motoristas/:id', asyncRoute(drivers.update));
+router.delete('/motoristas/:id', asyncRoute(drivers.remove));
 
 router.use((req, res) => res.status(404).json({ error: 'Rota da API nao encontrada.' }));
 

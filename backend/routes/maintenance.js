@@ -12,7 +12,7 @@ const {
 
 async function listTypes(req, res) {
   res.json(resultOrThrow(await db.from('tipos_manutencao').select('id, nome')
-    .eq('ativo', true).or(`user_id.is.null`).order('nome')));
+    .eq('ativo', true).order('nome')));
 }
 
 async function list(req, res) {
@@ -27,8 +27,8 @@ async function list(req, res) {
 async function create(req, res) {
   const vehicleId = uuid(req.body.veiculo_id, 'Veiculo');
   const payload = readMaintenance(req.body);
-  await validateMaintenanceType(req.user.id, payload.tipo_id);
-  await validateMileage(req.user.id, vehicleId, payload.data, payload.km, 'manutencoes');
+  await validateMaintenanceType(payload.tipo_id);
+  await validateMileage(vehicleId, payload.data, payload.km, 'manutencoes');
   res.status(201).json(resultOrThrow(await db.from('manutencoes')
     .insert({ ...payload, veiculo_id: vehicleId, user_id: req.user.id }).select().single()));
 }
@@ -37,12 +37,26 @@ async function update(req, res) {
   const id = uuid(req.params.id, 'Manutencao');
   const vehicleId = uuid(req.body.veiculo_id, 'Veiculo');
   const payload = readMaintenance(req.body);
-  await validateMaintenanceType(req.user.id, payload.tipo_id);
-  await validateMileage(req.user.id, vehicleId, payload.data, payload.km, 'manutencoes', id);
+  await validateMaintenanceType(payload.tipo_id);
+  await validateMileage(vehicleId, payload.data, payload.km, 'manutencoes', id);
   const updated = resultOrThrow(await db.from('manutencoes').update({ ...payload, veiculo_id: vehicleId })
     .eq('id', id).select().maybeSingle());
   if (!updated) fail(404, 'Manutenção nao encontrada.');
   res.json(updated);
 }
 
-module.exports = { listTypes, list, create, update };
+async function remove(req, res) {
+  const id = uuid(req.params.id, 'Manutencao');
+
+  const deleted = resultOrThrow(await db.from('manutencoes')
+    .delete()
+    .eq('id', id)
+    .select('id')
+    .maybeSingle());
+
+  if (!deleted) fail(404, 'Registro de manutenção não encontrado.');
+
+  res.status(204).end();
+}
+
+module.exports = { listTypes, list, create, update, remove };

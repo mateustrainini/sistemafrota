@@ -40,7 +40,11 @@ function renderVehicles() {
       <td>${esc({ caminhao: 'Caminhão', carro: 'Carro', utilitario: 'Utilitário' }[vehicle.tipo] || vehicle.tipo)}</td>
       <td>${quantity.format(Number(vehicle.km_inicial))} km</td>
       <td><span class="status-badge${vehicle.ativo ? '' : ' inactive'}">${vehicle.ativo ? 'Ativo' : 'Inativo'}</span></td>
-      <td class="text-end"><button class="table-action" data-edit="vehicle" data-id="${esc(vehicle.id)}" aria-label="Editar ${esc(vehicle.placa)}">Editar</button><a class="table-action" href="/maintenance.html?veiculo_id=${encodeURIComponent(vehicle.id)}">Historico</a></td>
+      <td class="text-end">
+        <button class="table-action" data-delete="vehicle" data-id="${esc(vehicle.id)}" aria-label="Excluir ${esc(vehicle.placa)}">Excluir</button>
+        <button class="table-action" data-edit="vehicle" data-id="${esc(vehicle.id)}" aria-label="Editar ${esc(vehicle.placa)}">Editar</button>
+        <a class="table-action" href="/maintenance.html?veiculo_id=${encodeURIComponent(vehicle.id)}">Historico</a>
+        </td>
     </tr>`).join('');
   document.getElementById('vehicle-empty').classList.toggle('d-none', rows.length > 0);
   document.getElementById('vehicle-rows').closest('table').classList.toggle('d-none', rows.length === 0);

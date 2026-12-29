@@ -128,39 +128,18 @@ create policy perfis_proprio on public.perfis
   for all to authenticated using (auth.uid() = id) with check (auth.uid() = id);
 drop policy if exists veiculos_proprio on public.veiculos;
 create policy veiculos_proprio on public.veiculos
-  for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  for all to authenticated using (true) with check (true);
 drop policy if exists abastecimentos_proprio on public.abastecimentos;
 create policy abastecimentos_proprio on public.abastecimentos
-  for all to authenticated using (auth.uid() = user_id)
-  with check (
-    auth.uid() = user_id
-    and exists (
-      select 1 from public.veiculos
-      where veiculos.id = abastecimentos.veiculo_id and veiculos.user_id = auth.uid()
-    )
-  );
+  for all to authenticated using (true) with check (true);
 drop policy if exists tipos_manutencao_visiveis on public.tipos_manutencao;
-create policy tipos_manutencao_visiveis on public.tipos_manutencao
-  for select to authenticated using (user_id is null or auth.uid() = user_id);
 drop policy if exists tipos_manutencao_proprios on public.tipos_manutencao;
 create policy tipos_manutencao_proprios on public.tipos_manutencao
-  for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  for all to authenticated using (true) with check (true);
 drop policy if exists manutencoes_proprias on public.manutencoes;
 create policy manutencoes_proprias on public.manutencoes
-  for all to authenticated using (auth.uid() = user_id)
-  with check (
-    auth.uid() = user_id
-    and exists (
-      select 1 from public.veiculos
-      where veiculos.id = manutencoes.veiculo_id and veiculos.user_id = auth.uid()
-    )
-    and exists (
-      select 1 from public.tipos_manutencao
-      where tipos_manutencao.id = manutencoes.tipo_id
-        and (tipos_manutencao.user_id is null or tipos_manutencao.user_id = auth.uid())
-    )
-  );
+  for all to authenticated using (true) with check (true);
 
 drop policy if exists motoristas_proprios on public.motoristas;
 create policy motoristas_proprios on public.motoristas
-  for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  for all to authenticated using (true) with check (true);

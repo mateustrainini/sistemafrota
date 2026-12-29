@@ -63,7 +63,7 @@ function renderDrivers() {
       <td>${esc(driver.categoria || '—')}</td>
       <td>${esc(driver.validade_cnh ? formatDate(driver.validade_cnh) : '—')}</td>
       <td><span class="status-badge${driver.ativo ? '' : ' inactive'}">${driver.ativo ? 'Ativo' : 'Inativo'}</span></td>
-      <td class="text-end"><button class="table-action" type="button" data-edit-driver="${esc(driver.id)}">Editar</button></td>
+      <td class="text-end"><button class="table-action" type="button" data-delete="driver" data-id="${esc(driver.id)}" aria-label="Excluir motorista ${esc(driver.nome)}">Excluir</button><button class="table-action" type="button" data-edit-driver="${esc(driver.id)}">Editar</button></td>
     </tr>`).join('');
   document.getElementById('driver-empty').classList.toggle('d-none', rows.length > 0);
   document.getElementById('driver-rows').closest('table').classList.toggle('d-none', rows.length === 0);

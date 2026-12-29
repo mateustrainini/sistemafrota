@@ -34,7 +34,7 @@ Abra `http://localhost:3000`. Para executar os testes automatizados, rode `npm t
 - Lancamentos e historico de manutencoes com tipos padrao e filtros.
 - Dashboard com comparativo mensal, indicadores, graficos de custos e ranking por gasto total ou custo por km.
 - Relatorio mensal por veiculo com quilometragem, intervalos entre tanques cheios (dias, km, litros, valor e km/L), combustivel, manutencao e custo por km.
-- Acesso aos dados isolado por usuario; endpoints autenticados e chaves privadas mantidas no servidor.
+- Acesso aos dados compartilhado entre todos os usuarios autenticados; `user_id` registra quem cadastrou o item, nao restringe quem pode consulta-lo ou altera-lo.
 
 ## Testes, publicacao e backup
 
@@ -42,7 +42,7 @@ Abra `http://localhost:3000`. Para executar os testes automatizados, rode `npm t
 - A API aplica cabecalhos HTTP de seguranca, politica CSP e limite de 10 tentativas de login por IP a cada 15 minutos. A chave service role permanece apenas no backend.
 - Publique o servidor Node em um host com HTTPS e Node.js 22+, configure as variaveis de ambiente do `.env.example` no gerenciador de secrets do host e execute `npm start`. Nao publique `.env`.
 - Se o host estiver atras de proxy reverso, defina `TRUST_PROXY_HOPS` para a quantidade exata de proxies confiaveis; deixe `0` quando nao houver proxy.
-- Configure o Supabase para exigir HTTPS, mantenha usuarios individuais e revise as politicas RLS antes da entrada em producao.
+- Configure o Supabase para exigir HTTPS e revise as politicas RLS antes da entrada em producao. Todos os usuarios autenticados podem operar os registros; as politicas RLS nao os isolam por usuario.
 - Para backup manual no Windows: instale o PostgreSQL client tools compativel, defina `SUPABASE_DB_URL` no ambiente (nao no repositorio) e execute `.\scripts\backup.ps1`. O arquivo custom `.dump` e gravado em `backups\`, ignorado pelo Git.
 - Agende o backup de acordo com o RPO da operacao, armazene a copia fora do servidor e teste periodicamente a restauracao com `pg_restore` em um projeto de homologacao.
 - Antes da publicacao, valide login, cadastro, lancamentos, filtros, calculos e layout em celular usando uma conta e um mes de dados de homologacao.

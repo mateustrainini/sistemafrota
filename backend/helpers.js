@@ -59,17 +59,17 @@ function reportOptions(query) {
   return { month, months };
 }
 
-async function latestReadingBefore(userId, vehicleId, table, startDate) {
+async function latestReadingBefore(vehicleId, table, startDate) {
   return resultOrThrow(await db.from(table).select('data, km, criado_em')
-    .eq('user_id', userId).eq('veiculo_id', vehicleId).lt('data', startDate)
+    .eq('veiculo_id', vehicleId).lt('data', startDate)
     .order('data', { ascending: false }).order('criado_em', { ascending: false })
     .limit(1).maybeSingle());
 }
 
-async function loadMonthlyConsumption(userId, vehicle, month, endDate, trendStart, trendFuel) {
+async function loadMonthlyConsumption(vehicle, month, endDate, trendStart, trendFuel) {
   const priorFull = resultOrThrow(await db.from('abastecimentos')
     .select('id, veiculo_id, data, km, litros, valor_total, tanque_cheio, criado_em')
-    .eq('user_id', userId).eq('veiculo_id', vehicle.id).eq('tanque_cheio', true)
+    .eq('veiculo_id', vehicle.id).eq('tanque_cheio', true)
     .lt('data', `${month}-01`).order('data', { ascending: false })
     .order('criado_em', { ascending: false }).limit(1).maybeSingle());
   const firstDate = priorFull ? priorFull.data : `${month}-01`;
@@ -79,7 +79,7 @@ async function loadMonthlyConsumption(userId, vehicle, month, endDate, trendStar
   } else {
     fills = await fetchAllPages((from, to) => db.from('abastecimentos')
       .select('id, veiculo_id, data, km, litros, valor_total, tanque_cheio, criado_em')
-      .eq('user_id', userId).eq('veiculo_id', vehicle.id)
+      .eq('veiculo_id', vehicle.id)
       .gte('data', firstDate).lte('data', endDate)
       .order('data').order('criado_em').range(from, to));
   }
@@ -95,9 +95,9 @@ async function loadMonthlyConsumption(userId, vehicle, month, endDate, trendStar
   };
 }
 
-async function validateMaintenanceType(userId, typeId) {
+async function validateMaintenanceType(typeId) {
   const type = resultOrThrow(await db.from('tipos_manutencao').select('id')
-    .eq('id', typeId).eq('ativo', true).or(`user_id.is.null,user_id.eq.${userId}`).maybeSingle());
+    .eq('id', typeId).eq('ativo', true).maybeSingle());
   if (!type) fail(400, 'Tipo de manutencao invalido ou inativo.');
 }
 
@@ -156,23 +156,23 @@ function queryFilters(query, builder) {
   return builder;
 }
 
-async function validateVehicle(userId, vehicleId) {
+async function validateVehicle(vehicleId) {
   const row = resultOrThrow(await db.from('veiculos')
-    .select('id, km_inicial').eq('id', vehicleId).eq('user_id', userId).maybeSingle());
-  if (!row) fail(400, 'Veiculo nao encontrado ou sem acesso.');
+    .select('id, km_inicial').eq('id', vehicleId).maybeSingle());
+  if (!row) fail(400, 'Veiculo nao encontrado.');
   return row;
 }
 
-async function validateMileage(userId, vehicleId, date, km, table, recordId) {
-  const vehicle = await validateVehicle(userId, vehicleId);
+async function validateMileage(vehicleId, date, km, table, recordId) {
+  const vehicle = await validateVehicle(vehicleId);
   if (km < Number(vehicle.km_inicial)) {
     fail(400, 'A quilometragem nao pode ser menor que a quilometragem inicial do veiculo.');
   }
 
   const fueling = resultOrThrow(await db.from('abastecimentos')
-    .select('id, data, km').eq('user_id', userId).eq('veiculo_id', vehicleId));
+    .select('id, data, km').eq('veiculo_id', vehicleId));
   const maintenance = resultOrThrow(await db.from('manutencoes')
-    .select('id, data, km').eq('user_id', userId).eq('veiculo_id', vehicleId));
+    .select('id, data, km').eq('veiculo_id', vehicleId));
   const activity = [...fueling, ...maintenance]
     .filter((entry) => !(table === 'abastecimentos' && entry.id === recordId)
       && !(table === 'manutencoes' && entry.id === recordId));

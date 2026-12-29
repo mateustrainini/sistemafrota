@@ -77,4 +77,18 @@ async function update(req, res) {
     .eq('id', id).select().single()));
 }
 
-module.exports = { list, create, update };
+async function remove(req, res) {
+  const id = uuid(req.params.id, 'Motorista');
+
+  const deleted = resultOrThrow(await db.from('motoristas')
+    .delete()
+    .eq('id', id)
+    .select('id')
+    .maybeSingle());
+
+  if (!deleted) fail(404, 'Motorista não encontrado.');
+
+  res.status(204).end();
+}
+
+module.exports = { list, create, update, remove };

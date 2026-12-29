@@ -34,7 +34,7 @@ async function list(req, res) {
 async function create(req, res) {
   const vehicleId = uuid(req.body.veiculo_id, 'Veiculo');
   const payload = readFuel(req.body);
-  await validateMileage(req.user.id, vehicleId, payload.data, payload.km, 'abastecimentos');
+  await validateMileage(vehicleId, payload.data, payload.km, 'abastecimentos');
   res.status(201).json(resultOrThrow(await db.from('abastecimentos')
     .insert({ ...payload, veiculo_id: vehicleId, user_id: req.user.id }).select().single()));
 }
@@ -43,11 +43,25 @@ async function update(req, res) {
   const id = uuid(req.params.id, 'Abastecimento');
   const vehicleId = uuid(req.body.veiculo_id, 'Veiculo');
   const payload = readFuel(req.body);
-  await validateMileage(req.user.id, vehicleId, payload.data, payload.km, 'abastecimentos', id);
+  await validateMileage(vehicleId, payload.data, payload.km, 'abastecimentos', id);
   const updated = resultOrThrow(await db.from('abastecimentos').update({ ...payload, veiculo_id: vehicleId })
     .eq('id', id).select().maybeSingle());
   if (!updated) fail(404, 'Abastecimento nao encontrado.');
   res.json(updated);
 }
 
-module.exports = { list, create, update };
+async function remove(req, res) {
+  const id = uuid(req.params.id, 'Abastecimento');
+
+  const deleted = resultOrThrow(await db.from('abastecimentos')
+    .delete()
+    .eq('id', id)
+    .select('id')
+    .maybeSingle());
+
+  if (!deleted) fail(404, 'Abastecimento não encontrado.');
+
+  res.status(204).end();
+}
+
+module.exports = { list, create, update, remove};

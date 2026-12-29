@@ -30,8 +30,8 @@ module.exports = async function monthlyReport(req, res) {
   const baselines = {};
   await mapWithLimit(vehicles, 8, async (vehicle) => {
     const [fuelReading, maintenanceReading] = await Promise.all([
-      latestReadingBefore(req.user.id, vehicle.id, 'abastecimentos', trendStart),
-      latestReadingBefore(req.user.id, vehicle.id, 'manutencoes', trendStart)
+      latestReadingBefore(vehicle.id, 'abastecimentos', trendStart),
+      latestReadingBefore(vehicle.id, 'manutencoes', trendStart)
     ]);
     const readings = [fuelReading, maintenanceReading].filter(Boolean)
       .sort((a, b) => a.data.localeCompare(b.data)
@@ -39,7 +39,7 @@ module.exports = async function monthlyReport(req, res) {
     baselines[vehicle.id] = readings[readings.length - 1] || { km: vehicle.km_inicial };
   });
   const consumptionValues = await mapWithLimit(vehicles, 8, (vehicle) => (
-    loadMonthlyConsumption(req.user.id, vehicle, month, endDate, trendStart, fuel)
+    loadMonthlyConsumption(vehicle, month, endDate, trendStart, fuel)
   ));
   const consumption = Object.fromEntries(vehicles.map((vehicle, index) => [vehicle.id, consumptionValues[index]]));
 

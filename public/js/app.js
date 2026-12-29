@@ -54,6 +54,98 @@ function toast(message, isError = false) {
   window.setTimeout(() => node.remove(), 4500);
 }
 
+const deleteResources = {
+  vehicle: {
+    path: '/api/veiculos',
+    rows: () => state.rows.vehicles,
+    description: (row) => `veículo ${row.placa}`
+  },
+  fuel: {
+    path: '/api/abastecimentos',
+    rows: () => state.rows.fuel,
+    description: (row) => `abastecimento de ${formatDate(row.data)}`
+  },
+  maintenance: {
+    path: '/api/manutencoes',
+    rows: () => state.rows.maintenance,
+    description: (row) => `manutenção de ${formatDate(row.data)}`
+  },
+  driver: {
+    path: '/api/motoristas',
+    rows: () => state.drivers,
+    description: (row) => `motorista ${row.nome}`
+  }
+};
+
+const deleteModalElement = document.createElement('div');
+deleteModalElement.className = 'modal fade';
+deleteModalElement.id = 'delete-confirm-modal';
+deleteModalElement.tabIndex = -1;
+deleteModalElement.setAttribute('aria-labelledby', 'delete-confirm-title');
+deleteModalElement.setAttribute('aria-hidden', 'true');
+deleteModalElement.innerHTML = `
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="delete-confirm-title">Confirmar exclusão</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body"><p class="mb-0" id="delete-confirm-text"></p></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-delete-confirm" id="delete-confirm-button">Excluir</button>
+      </div>
+    </div>
+  </div>`;
+document.body.append(deleteModalElement);
+let deleteModal = null;
+const deleteConfirmText = deleteModalElement.querySelector('#delete-confirm-text');
+const deleteConfirmButton = deleteModalElement.querySelector('#delete-confirm-button');
+let pendingDelete = null;
+
+document.addEventListener('click', async (event) => {
+  const button = event.target.closest('[data-delete]');
+  if (!button) return;
+
+  const resource = deleteResources[button.dataset.delete];
+  if (!resource) return;
+
+  const row = resource.rows().find((item) => item.id === button.dataset.id);
+  if (!row) {
+    toast('Registro não encontrado. Atualize a página e tente novamente.', true);
+    return;
+  }
+
+  pendingDelete = { button, row, resource };
+  deleteConfirmText.textContent = `Deseja excluir ${resource.description(row)}?`;
+  if (!deleteModal) {
+    deleteModal = new bootstrap.Modal(deleteModalElement, { backdrop: 'static', keyboard: false });
+  }
+  deleteModal.show();
+});
+
+deleteConfirmButton.addEventListener('click', async () => {
+  if (!pendingDelete) return;
+  const { button, row, resource } = pendingDelete;
+  button.disabled = true;
+  deleteConfirmButton.disabled = true;
+  try {
+    await api(`${resource.path}/${encodeURIComponent(row.id)}`, { method: 'DELETE' });
+    pendingDelete = null;
+    deleteModal.hide();
+    window.location.reload();
+  } catch (error) {
+    toast(error.message, true);
+  } finally {
+    button.disabled = false;
+    deleteConfirmButton.disabled = false;
+  }
+});
+
+deleteModalElement.addEventListener('hidden.bs.modal', () => {
+  pendingDelete = null;
+});
+
 function formatDate(value) {
   if (!value) return '—';
   const parts = value.slice(0, 10).split('-');

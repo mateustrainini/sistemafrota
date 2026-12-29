@@ -420,6 +420,23 @@ h3,
   color: var(--primary)
 }
 
+.table-action[data-delete]:hover {
+  background: color-mix(in srgb, var(--color-danger) 18%, var(--bg-card));
+  color: var(--color-danger)
+}
+
+.btn-delete-confirm {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--text-light)
+}
+
+.btn-delete-confirm:hover {
+  background: color-mix(in srgb, var(--color-danger) 82%, #000);
+  border-color: color-mix(in srgb, var(--color-danger) 82%, #000);
+  color: var(--text-light)
+}
+
 .empty-state {
   align-items: center;
   color: var(--text-secondary);
