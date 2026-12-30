@@ -1,3 +1,5 @@
+proteger(100);
+
 async function loadDashboard() {
   const monthInput = document.getElementById('dashboard-month');
   if (!monthInput.value) monthInput.value = currentMonth();

@@ -1,3 +1,5 @@
+proteger(100);
+
 function vehicleLabel(vehicle) {
   return `${vehicle.placa} · ${vehicle.marca} ${vehicle.modelo}`;
 }

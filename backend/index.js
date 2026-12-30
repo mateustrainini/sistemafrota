@@ -1,6 +1,9 @@
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
-const authenticate = require('./authenticate');
+
+const { authenticate, exigirTipo } = require('./authenticate');
+const authenticateAdmin = exigirTipo(100);
+
 const { asyncRoute } = require('./helpers');
 const auth = require('./routes/auth');
 const health = require('./routes/health');
@@ -22,9 +25,14 @@ router.post('/auth/login', rateLimit({
   message: { error: 'Muitas tentativas de login. Tente novamente em 15 minutos.' }
 }), asyncRoute(auth.login));
 
-// ======== ROTAS PROTEGIDAS ===========
+// -----------======== ROTAS PROTEGIDAS - MOTORISTAS ===========---------------
 router.use(authenticate);
 router.get('/auth/me', auth.currentUser);
+
+//============================================================================
+// --
+// -----------======== ROTAS PROTEGIDAS - ADMINISTRADORES ===========---------------
+router.use(authenticateAdmin);
 
 // ======== VEÍCULOS ===========
 router.get('/veiculos', asyncRoute(vehicles.list));
@@ -53,6 +61,8 @@ router.get('/motoristas', asyncRoute(drivers.list));
 router.post('/motoristas', asyncRoute(drivers.create));
 router.put('/motoristas/:id', asyncRoute(drivers.update));
 router.delete('/motoristas/:id', asyncRoute(drivers.remove));
+
+//=======================================================================================
 
 router.use((req, res) => res.status(404).json({ error: 'Rota da API nao encontrada.' }));
 

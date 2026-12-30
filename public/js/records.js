@@ -1,3 +1,5 @@
+proteger(100);
+
 const recordModal = new bootstrap.Modal(document.getElementById('record-modal'));
 const recordForm = document.getElementById('record-form');
 

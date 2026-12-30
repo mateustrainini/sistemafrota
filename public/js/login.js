@@ -1,9 +1,9 @@
 const loginToken = localStorage.getItem(Frota.tokenKey) || null;
 if (loginToken) {
   api('/api/auth/me')
-    .then(() => window.location.replace('/dashboard.html'))
+    .then(res => location.replace(res.tipo === 100 ? '/dashboard.html' : '/motorista/painel.html'))
     .catch(() => localStorage.removeItem(Frota.tokenKey));
-}
+}// VERIFICAR
 
 function showLoginError(message) {
   const alert = document.getElementById('login-error');
@@ -23,13 +23,15 @@ form.addEventListener('submit', async (event) => {
   try {
     const result = await api('/api/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ 
-        email: document.getElementById('login-email').value.trim(), 
-        password: document.getElementById('login-password').value 
+      body: JSON.stringify({
+        email: document.getElementById('login-email').value.trim(),
+        password: document.getElementById('login-password').value
       })
     });
     localStorage.setItem(Frota.tokenKey, result.access_token);
-    window.location.assign('/dashboard.html');
+
+    location.replace(result.user.tipo === 100 ? '/dashboard.html' : '/motorista/painel.html');
+// VERIFICAR
   } catch (error) { showLoginError(error.message); }
   finally { button.disabled = false; }
 });
