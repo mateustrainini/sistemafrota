@@ -31,11 +31,7 @@ app.use(helmet({
   }
 }));
 app.use(express.json({ limit: '1mb' }));
-app.use('/views', express.static(path.join(__dirname, 'views')));
-app.use(express.static(path.join(__dirname, 'views', 'admin')));
-app.use(express.static(path.join(__dirname, 'views', 'public')));
-app.use('/motorista', express.static(path.join(__dirname, 'views', 'motorista')));
-app.use('/logo', express.static(path.join(__dirname, 'views', 'logo')));
+app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api', api);
 
 app.use((error, req, res, next) => {

@@ -26,8 +26,8 @@ router.post('/auth/login', rateLimit({
 }), asyncRoute(auth.login));
 
 // -----------======== ROTAS PROTEGIDAS - MOTORISTAS ===========---------------
-router.get('/auth/me', auth.currentUser);
 router.use(authenticate);
+router.get('/auth/me', auth.currentUser);
 
 //============================================================================
 // --

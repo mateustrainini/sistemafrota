@@ -31,7 +31,7 @@ async function api(url, options = {}) {
   if (!response.ok) {
     if (response.status === 401 && token) {
       localStorage.removeItem(TOKEN_KEY);
-      if (window.location.pathname !== '/views/public/login.html') window.location.assign('/views/public/login.html');
+      if (window.location.pathname !== '/login.html') window.location.assign('/login.html');
     }
     throw new Error(body.error || 'Não foi possível concluir a solicitação.');
   }
@@ -40,7 +40,7 @@ async function api(url, options = {}) {
 
 function signOut() {
   localStorage.removeItem(TOKEN_KEY);
-  window.location.assign('/views/public/login.html');
+  window.location.assign('/login.html');
 }
 
 function toast(message, isError = false) {
@@ -179,12 +179,12 @@ async function requireAuth(...tipos) {
   if (!tipos.length) tipos = [100]; // sem informar, só admin
 
   if (!localStorage.getItem(TOKEN_KEY)) {
-    window.location.replace('/views/public/login.html');
+    window.location.replace('/login.html');
     throw new Error('Sessão ausente.');
   }
   const user = await api('/api/auth/me');
   if (!tipos.includes(user.tipo)) {
-    window.location.replace(user.tipo === 100 ? '/views/admin/dashboard.html' : '/views/motorista/painel.html');
+    window.location.replace(user.tipo === 100 ? '/admin/dashboard.html' : '/motorista/painel.html');
     throw new Error('Acesso negado.');
   }
 

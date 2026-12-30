@@ -1,7 +1,7 @@
 const loginToken = localStorage.getItem(Frota.tokenKey) || null;
 if (loginToken) {
   api('/api/auth/me')
-    .then(res => location.replace(res.tipo === 100 ? '/views/admin/dashboard.html' : '/views/motorista/painel.html'))
+    .then(res => location.replace(res.tipo === 100 ? '/admin/dashboard.html' : '/motorista/painel.html'))
     .catch(() => localStorage.removeItem(Frota.tokenKey));
 }// VERIFICAR
 
@@ -30,7 +30,7 @@ form.addEventListener('submit', async (event) => {
     });
     localStorage.setItem(Frota.tokenKey, result.access_token);
 
-    location.replace(result.user.tipo === 100 ? '/views/admin/dashboard.html' : '/views/motorista/painel.html');
+    location.replace(result.user.tipo === 100 ? '/admin/dashboard.html' : '/motorista/painel.html');
 // VERIFICAR
   } catch (error) { showLoginError(error.message); }
   finally { button.disabled = false; }
