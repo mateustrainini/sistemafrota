@@ -78,8 +78,7 @@ function defaultDriverPassword() {
 
 async function list(req, res) {
   let query = db.from('perfis')
-    .select('id, nome, email, cpf, cnh, categoria, telefone, validade_cnh, ativo')
-    //.eq('tipo', DRIVER_PROFILE_TYPE)
+    .select('id, nome, tipo, email, cpf, cnh, categoria, telefone, validade_cnh, ativo')
     .order('nome');
   if (req.query.busca) {
     const search = String(req.query.busca).replace(/[%_*]/g, '').trim();

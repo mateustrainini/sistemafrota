@@ -52,32 +52,33 @@ function renderDrivers() {
   const { state } = window.Frota;
 
   const search = document.getElementById('driver-search').value.trim().toUpperCase();
+  const digits = search.replace(/\D/g, '');
   const rows = state.drivers.filter((driver) =>
-    driver.nome.toUpperCase().includes(search) || String(driver.cpf).includes(search.replace(/\D/g, '')));
-  document.getElementById('driver-count').textContent = `${rows.length} ${rows.length === 1 ? 'motorista' : 'motoristas'}`;
-  document.getElementById('driver-rows').innerHTML = rows.map((driver) => `
+    driver.nome.toUpperCase().includes(search) || (digits && String(driver.cpf || '').includes(digits)));
+
+  document.getElementById('driver-count').textContent = `${rows.length} ${rows.length === 1 ? 'perfil' : 'perfis'}`;
+
+  document.getElementById('driver-rows').innerHTML = rows.map((driver) => {
+    const badge = driver.tipo === 100 ? ' <span class="badge text-bg-primary">Admin</span>' : '';
+    const actions = driver.tipo === 200
+      ? `<button class="table-action" type="button" data-delete="driver" data-id="${esc(driver.id)}" aria-label="Excluir motorista ${esc(driver.nome)}">Excluir</button><button class="table-action" type="button" data-edit-driver="${esc(driver.id)}">Editar</button>`
+      : '';
+
+    return `
     <tr>
-      <td><div class="driver-name">${esc(driver.nome)}</div><div class="driver-sub">${esc(formatPhone(driver.telefone) || 'Telefone não informado')} · ${esc(driver.email || 'E-mail não informado')}</div></td>
-      <td>${esc(formatCpf(driver.cpf))}</td>
+      <td><div class="driver-name">${esc(driver.nome)}${badge}</div><div class="driver-sub">${esc(formatPhone(driver.telefone) || 'Telefone não informado')} · ${esc(driver.email || 'E-mail não informado')}</div></td>
+      <td>${esc(formatCpf(driver.cpf) || '—')}</td>
       <td>${esc(driver.cnh || 'Não informada')}</td>
       <td>${esc(driver.categoria || '—')}</td>
       <td>${esc(driver.validade_cnh ? formatDate(driver.validade_cnh) : '—')}</td>
       <td><span class="status-badge${driver.ativo ? '' : ' inactive'}">${driver.ativo ? 'Ativo' : 'Inativo'}</span></td>
-      <td class="text-end"><button class="table-action" type="button" data-delete="driver" data-id="${esc(driver.id)}" aria-label="Excluir motorista ${esc(driver.nome)}">Excluir</button><button class="table-action" type="button" data-edit-driver="${esc(driver.id)}">Editar</button></td>
-    </tr>`).join('');
+      <td class="text-end">${actions}</td>
+    </tr>`;
+  }).join('');
+
   document.getElementById('driver-empty').classList.toggle('d-none', rows.length > 0);
   document.getElementById('driver-rows').closest('table').classList.toggle('d-none', rows.length === 0);
 }
-
-document.getElementById('driver-search').addEventListener('input', renderDrivers);
-document.addEventListener('click', (event) => {
-  if (event.target.closest('[data-action="new-driver"]')) openDriverForm();
-  const edit = event.target.closest('[data-edit-driver]');
-  if (edit) {
-    const record = Frota.state.drivers.find((driver) => driver.id === edit.dataset.editDriver);
-    if (record) openDriverForm(record);
-  }
-});
 
 driverForm.addEventListener('submit', async (event) => {
   event.preventDefault();
