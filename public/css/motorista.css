@@ -2,42 +2,6 @@
   min-height: 100vh;
 }
 
-.driver-loading-screen {
-  align-items: center;
-  background: var(--bg-main);
-  color: var(--text-secondary);
-  display: none;
-  flex-direction: column;
-  font-size: 14px;
-  font-weight: 600;
-  gap: var(--space-3);
-  inset: 0;
-  justify-content: center;
-  position: fixed;
-  z-index: 2000;
-}
-
-.driver-is-loading .driver-loading-screen {
-  display: flex;
-}
-
-.driver-spinner {
-  animation: driver-spin .8s linear infinite;
-  border: 4px solid color-mix(in srgb, var(--faixo-navy) 16%, transparent);
-  border-radius: 50%;
-  border-top-color: var(--faixo-green);
-  height: 42px;
-  width: 42px;
-}
-
-.driver-is-loading > :not(.driver-loading-screen) {
-  visibility: hidden;
-}
-
-@keyframes driver-spin {
-  to { transform: rotate(360deg); }
-}
-
 .driver .btn {
   border-radius: var(--radius-md);
   font-size: 13px;
@@ -358,11 +322,5 @@
 
   .driver-record-header {
     flex-direction: column;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .driver-spinner {
-    animation-duration: 2s;
   }
 }

@@ -11,6 +11,40 @@ const state = {
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const quantity = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' });
+let pendingPageRequests = 0;
+let pageLoadingTimer = null;
+
+let loadingScreen = document.querySelector('.page-loading-screen');
+if (!loadingScreen) {
+  loadingScreen = document.createElement('div');
+  loadingScreen.className = 'page-loading-screen';
+  loadingScreen.setAttribute('role', 'status');
+  loadingScreen.setAttribute('aria-live', 'polite');
+  loadingScreen.innerHTML = '<span class="page-spinner" aria-hidden="true"></span><span>Carregando informações…</span>';
+  document.body.prepend(loadingScreen);
+}
+document.body.classList.add('page-is-loading');
+document.body.hidden = false;
+schedulePageLoadingEnd();
+
+function beginPageLoading() {
+  pendingPageRequests += 1;
+  if (pageLoadingTimer) window.clearTimeout(pageLoadingTimer);
+  document.body.classList.add('page-is-loading');
+}
+
+function endPageLoading() {
+  pendingPageRequests = Math.max(0, pendingPageRequests - 1);
+  if (pendingPageRequests > 0) return;
+  schedulePageLoadingEnd();
+}
+
+function schedulePageLoadingEnd() {
+  if (pageLoadingTimer) window.clearTimeout(pageLoadingTimer);
+  pageLoadingTimer = window.setTimeout(() => {
+    if (pendingPageRequests === 0) document.body.classList.remove('page-is-loading');
+  }, 250);
+}
 
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, (char) => ({
@@ -25,17 +59,23 @@ async function api(url, options = {}) {
 
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(url, { ...options, headers });
-  const body = await response.json().catch(() => ({}));
+  const tracksPageLoading = !options.method || options.method.toUpperCase() === 'GET';
+  if (tracksPageLoading) beginPageLoading();
+  try {
+    const response = await fetch(url, { ...options, headers });
+    const body = await response.json().catch(() => ({}));
 
-  if (!response.ok) {
-    if (response.status === 401 && token) {
-      localStorage.removeItem(TOKEN_KEY);
-      if (window.location.pathname !== '/login.html') window.location.assign('/login.html');
+    if (!response.ok) {
+      if (response.status === 401 && token) {
+        localStorage.removeItem(TOKEN_KEY);
+        if (window.location.pathname !== '/login.html') window.location.assign('/login.html');
+      }
+      throw new Error(body.error || 'Não foi possível concluir a solicitação.');
     }
-    throw new Error(body.error || 'Não foi possível concluir a solicitação.');
+    return body;
+  } finally {
+    if (tracksPageLoading) endPageLoading();
   }
-  return body;
 }
 
 function signOut() {

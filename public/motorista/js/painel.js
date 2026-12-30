@@ -132,7 +132,7 @@ Frota.requireAuth(100, 200).then(async (user) => {
   } catch (error) {
     Frota.toast(error.message, true);
   } finally {
-    document.body.classList.remove('driver-is-loading');
+    document.body.classList.remove('page-is-loading');
   }
 }).catch((error) => {
   Frota.toast(error.message, true);

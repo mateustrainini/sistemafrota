@@ -10,7 +10,11 @@
     <link rel="apple-touch-icon" href="/logo/app-icon-512.png">
     <link rel="stylesheet" href="/css/style.css">
   </head>
-  <body hidden>
+  <body class="page-is-loading">
+    <div class="page-loading-screen" role="status" aria-live="polite">
+      <span class="page-spinner" aria-hidden="true"></span>
+      <span>Carregando informações…</span>
+    </div>
     <div class="app-layout">
       <aside class="sidebar">
         <a class="brand" href="/admin/dashboard.html"><span

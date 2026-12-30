@@ -108,7 +108,7 @@ Frota.requireAuth(200)
     } catch (error) {
       setMessage(profileError, error.message);
     }
-    document.body.classList.remove('driver-is-loading');
+    document.body.classList.remove('page-is-loading');
   })
   .catch((error) => {
     setMessage(profileError, error.message);

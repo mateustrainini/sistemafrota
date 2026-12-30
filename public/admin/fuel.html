@@ -10,7 +10,11 @@
     <link rel="apple-touch-icon" href="/logo/app-icon-512.png">
     <link rel="stylesheet" href="/css/style.css">
   </head>
-  <body hidden>
+  <body class="page-is-loading">
+    <div class="page-loading-screen" role="status" aria-live="polite">
+      <span class="page-spinner" aria-hidden="true"></span>
+      <span>Carregando informações…</span>
+    </div>
     <div class="app-layout">
       <aside class="sidebar">
         <a class="brand" href="/admin/dashboard.html"><span
@@ -56,12 +60,14 @@
               aria-label="Fechar menu"></button></div>
           <div class="offcanvas-body"><nav class="nav flex-column"><a
                 class="nav-link" href="/admin/dashboard.html">⌂ &nbsp; Visão
-                geral</a><a class="nav-link" href="/admin/vehicles.html">▣
-                &nbsp;
-                Veiculos</a><a class="nav-link active" href="/admin/fuel.html">◉
-                &nbsp; Abastecimentos</a><a class="nav-link"
-                href="/admin/drivers.html">♙
-                &nbsp; Motoristas</a><a class="nav-link"
+                geral</a>
+                <a class="nav-link" href="/admin/vehicles.html">
+                  ▣ &nbsp; Veiculos</a>
+                <a class="nav-link" href="/admin/drivers.html">♙
+                &nbsp; Motoristas</a>
+                <a class="nav-link active" href="/admin/fuel.html">◉
+                &nbsp; Abastecimentos</a>
+                <a class="nav-link"
                 href="/admin/maintenance.html">⚙ &nbsp; Manutenções</a><a
                 class="nav-link" href="/admin/reports.html">▤ &nbsp;
                 Relatórios</a></nav><div class="sidebar-bottom"><div
