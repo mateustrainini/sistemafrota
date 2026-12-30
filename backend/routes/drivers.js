@@ -1,4 +1,4 @@
-const { authClient, db } = require('../clients');
+const { db } = require('../clients');
 const { fail, resultOrThrow, text, uuid, dateValue } = require('../helpers');
 
 const DRIVER_PROFILE_TYPE = 200;
@@ -79,19 +79,20 @@ function defaultDriverPassword() {
 async function list(req, res) {
   let query = db.from('perfis')
     .select('id, nome, email, cpf, cnh, categoria, telefone, validade_cnh, ativo')
-    .eq('tipo', DRIVER_PROFILE_TYPE)
+    //.eq('tipo', DRIVER_PROFILE_TYPE)
     .order('nome');
   if (req.query.busca) {
     const search = String(req.query.busca).replace(/[%_*]/g, '').trim();
     if (search) query = query.or(`nome.ilike.%${search}%,cpf.ilike.%${search}%`);
   }
+
   res.json(resultOrThrow(await query));
 }
 
 async function create(req, res) {
   const payload = readDriver(req.body);
   const password = defaultDriverPassword();
-  const { data, error } = await authClient.auth.admin.createUser({
+  const { data, error } = await db.auth.admin.createUser({
     email: payload.email,
     password,
     email_confirm: true,
@@ -108,7 +109,7 @@ async function create(req, res) {
       .single());
     return res.status(201).json(profile);
   } catch (error) {
-    const rollback = await authClient.auth.admin.deleteUser(data.user.id);
+    const rollback = await db.auth.admin.deleteUser(data.user.id);
     if (rollback.error) {
       const rollbackError = new Error(
         `Não foi possível salvar o perfil e também falhou a remoção da conta criada: ${rollback.error.message}`
@@ -128,13 +129,13 @@ async function update(req, res) {
     .eq('id', id).eq('tipo', DRIVER_PROFILE_TYPE).maybeSingle());
   if (!existing) fail(404, 'Motorista não encontrado.');
 
-  const { data: currentUser, error: currentUserError } = await authClient.auth.admin.getUserById(id);
+  const { data: currentUser, error: currentUserError } = await db.auth.admin.getUserById(id);
   if (currentUserError) throwAuthError(currentUserError);
   const previousEmail = currentUser && currentUser.user && currentUser.user.email;
-  if (!previousEmail) fail(404, 'Conta do motorista não encontrada no Supabase.');
+  if (!previousEmail) fail(404, 'Conta do motorista não encontrada no Servidor.');
 
   if (previousEmail.toLowerCase() !== payload.email) {
-    const { error } = await authClient.auth.admin.updateUserById(id, {
+    const { error } = await db.auth.admin.updateUserById(id, {
       email: payload.email,
       email_confirm: true
     });
@@ -147,7 +148,7 @@ async function update(req, res) {
     return res.json(profile);
   } catch (error) {
     if (previousEmail.toLowerCase() !== payload.email) {
-      const rollback = await authClient.auth.admin.updateUserById(id, {
+      const rollback = await db.auth.admin.updateUserById(id, {
         email: previousEmail,
         email_confirm: true
       });
@@ -170,7 +171,7 @@ async function remove(req, res) {
     .eq('id', id).eq('tipo', DRIVER_PROFILE_TYPE).maybeSingle());
   if (!existing) fail(404, 'Motorista não encontrado.');
 
-  const { error } = await authClient.auth.admin.deleteUser(id);
+  const { error } = await db.auth.admin.deleteUser(id);
   if (error) throwAuthError(error);
   res.status(204).end();
 }
