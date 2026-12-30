@@ -80,6 +80,16 @@ function renderDrivers() {
   document.getElementById('driver-rows').closest('table').classList.toggle('d-none', rows.length === 0);
 }
 
+document.getElementById('driver-search').addEventListener('input', renderDrivers);
+document.addEventListener('click', (event) => {
+  if (event.target.closest('[data-action="new-driver"]')) openDriverForm();
+  const edit = event.target.closest('[data-edit-driver]');
+  if (edit) {
+    const record = Frota.state.drivers.find((driver) => driver.id === edit.dataset.editDriver);
+    if (record) openDriverForm(record);
+  }
+});
+
 driverForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const id = driverForm.dataset.id;
