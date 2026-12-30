@@ -10,15 +10,19 @@
   <link rel="apple-touch-icon" href="/logo/app-icon-512.png">
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="driver" hidden>
+<body class="driver driver-is-loading">
+  <div class="driver-loading-screen" role="status" aria-live="polite">
+    <span class="driver-spinner" aria-hidden="true"></span>
+    <span>Carregando…</span>
+  </div>
   <header class="driver-top">
     <a class="brand" href="/motorista/painel.html" aria-label="Faixo - início">
       <span class="brand-mark"><img src="/logo/simbolo.svg" alt=""></span>
       <span>Faixo<span class="brand-dot">.</span></span>
     </a>
     <div class="driver-top-actions">
-      <a class="btn btn-light" href="/motorista/painel.html">Voltar</a>
-      <button class="btn btn-light" type="button" data-logout>Sair</button>
+      <a class="btn driver-btn-back" href="/motorista/painel.html"><span aria-hidden="true">←</span> Voltar</a>
+      <button class="btn driver-btn-logout" type="button" data-logout>Sair</button>
     </div>
   </header>
 

@@ -114,18 +114,26 @@ form.addEventListener('submit', async (event) => {
 });
 
 Frota.requireAuth(100, 200).then(async (user) => {
-  const firstName = (user.nome || '').trim().split(/\s+/)[0];
-  const salutation = greetingFor(new Date().getHours());
-  document.getElementById('greeting').textContent = `${salutation}${firstName ? `, ${firstName}` : ''}!`;
+  try {
+    const firstName = (user.nome || '').trim().split(/\s+/)[0];
+    const salutation = greetingFor(new Date().getHours());
+    document.getElementById('greeting').textContent = `${salutation}${firstName ? `, ${firstName}` : ''}!`;
 
-  const [vehicles] = await Promise.all([
-    Frota.api('/api/motorista/veiculos'),
-    loadHistory()
-  ]);
-  fields.veiculo_id.innerHTML = vehicles.map((vehicle) => (
-    `<option value="${Frota.esc(vehicle.id)}">${Frota.esc(`${vehicle.placa} - ${vehicle.marca} ${vehicle.modelo}`)}</option>`
-  )).join('');
-  openButton.disabled = vehicles.length === 0;
-  updateKmHint();
-  if (!vehicles.length) Frota.toast('Nenhum veículo ativo. Fale com o administrador.', true);
-}).catch((error) => Frota.toast(error.message, true));
+    const [vehicles] = await Promise.all([
+      Frota.api('/api/motorista/veiculos'),
+      loadHistory()
+    ]);
+    fields.veiculo_id.innerHTML = vehicles.map((vehicle) => (
+      `<option value="${Frota.esc(vehicle.id)}">${Frota.esc(`${vehicle.placa} - ${vehicle.marca} ${vehicle.modelo}`)}</option>`
+    )).join('');
+    openButton.disabled = vehicles.length === 0;
+    updateKmHint();
+    if (!vehicles.length) Frota.toast('Nenhum veículo ativo. Fale com o administrador.', true);
+  } catch (error) {
+    Frota.toast(error.message, true);
+  } finally {
+    document.body.classList.remove('driver-is-loading');
+  }
+}).catch((error) => {
+  Frota.toast(error.message, true);
+});

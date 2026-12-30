@@ -54,7 +54,10 @@ async function loadHistory() {
 document.getElementById('history-retry').addEventListener('click', loadHistory);
 
 Frota.requireAuth(200)
-  .then(loadHistory)
+  .then(async () => {
+    await loadHistory();
+    document.body.classList.remove('driver-is-loading');
+  })
   .catch((error) => {
     historyErrorMessage.textContent = error.message;
     historyError.classList.remove('d-none');

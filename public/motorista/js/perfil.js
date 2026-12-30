@@ -102,5 +102,14 @@ passwordForm.addEventListener('submit', async (event) => {
 });
 
 Frota.requireAuth(200)
-  .then(loadProfile)
-  .catch((error) => setMessage(profileError, error.message));
+  .then(async () => {
+    try {
+      await loadProfile();
+    } catch (error) {
+      setMessage(profileError, error.message);
+    }
+    document.body.classList.remove('driver-is-loading');
+  })
+  .catch((error) => {
+    setMessage(profileError, error.message);
+  });

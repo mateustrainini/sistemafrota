@@ -2,6 +2,111 @@
   min-height: 100vh;
 }
 
+.driver-loading-screen {
+  align-items: center;
+  background: var(--bg-main);
+  color: var(--text-secondary);
+  display: none;
+  flex-direction: column;
+  font-size: 14px;
+  font-weight: 600;
+  gap: var(--space-3);
+  inset: 0;
+  justify-content: center;
+  position: fixed;
+  z-index: 2000;
+}
+
+.driver-is-loading .driver-loading-screen {
+  display: flex;
+}
+
+.driver-spinner {
+  animation: driver-spin .8s linear infinite;
+  border: 4px solid color-mix(in srgb, var(--faixo-navy) 16%, transparent);
+  border-radius: 50%;
+  border-top-color: var(--faixo-green);
+  height: 42px;
+  width: 42px;
+}
+
+.driver-is-loading > :not(.driver-loading-screen) {
+  visibility: hidden;
+}
+
+@keyframes driver-spin {
+  to { transform: rotate(360deg); }
+}
+
+.driver .btn {
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 40px;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.driver .btn-primary {
+  --bs-btn-color: var(--text-light);
+  --bs-btn-bg: var(--faixo-navy);
+  --bs-btn-border-color: var(--faixo-navy);
+  --bs-btn-hover-color: var(--text-light);
+  --bs-btn-hover-bg: var(--faixo-blue);
+  --bs-btn-hover-border-color: var(--faixo-blue);
+  --bs-btn-active-color: var(--text-light);
+  --bs-btn-active-bg: var(--faixo-blue);
+  --bs-btn-active-border-color: var(--faixo-blue);
+  --bs-btn-disabled-color: var(--text-light);
+  --bs-btn-disabled-bg: var(--faixo-blue);
+  --bs-btn-disabled-border-color: var(--faixo-blue);
+  box-shadow: 0 2px 6px rgba(23, 40, 61, .14);
+}
+
+.driver .btn-light {
+  --bs-btn-color: var(--text-primary);
+  --bs-btn-bg: #eef1f3;
+  --bs-btn-border-color: #e2e7ea;
+  --bs-btn-hover-color: var(--text-primary);
+  --bs-btn-hover-bg: #e2e7ea;
+  --bs-btn-hover-border-color: #d6dde1;
+  --bs-btn-active-color: var(--text-primary);
+  --bs-btn-active-bg: #dfe5e8;
+  --bs-btn-active-border-color: #d6dde1;
+}
+
+.driver .driver-btn-logout {
+  background: #c74750;
+  border-color: #c74750;
+  color: #fff;
+}
+
+.driver .driver-btn-logout:hover,
+.driver .driver-btn-logout:focus-visible {
+  background: #a93640;
+  border-color: #a93640;
+  color: #fff;
+}
+
+.driver .driver-btn-back {
+  background: #e8ebee;
+  border-color: #dce1e5;
+  color: #46515b;
+}
+
+.driver .driver-btn-back:hover,
+.driver .driver-btn-back:focus-visible {
+  background: #dce1e5;
+  border-color: #cbd2d8;
+  color: #263545;
+}
+
+.driver .driver-btn-back span {
+  font-size: 17px;
+  line-height: 0;
+  margin-right: 3px;
+  vertical-align: -1px;
+}
+
 .driver-top {
   align-items: center;
   background: var(--bg-card);
@@ -79,8 +184,21 @@
 }
 
 .driver-shortcuts .btn {
+  align-items: center;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  color: var(--faixo-navy);
+  display: flex;
+  justify-content: center;
   min-height: 64px;
+  text-decoration: none;
+}
+
+.driver-shortcuts .btn:hover {
+  background: color-mix(in srgb, var(--faixo-green) 12%, var(--bg-card));
+  border-color: var(--faixo-green);
+  color: var(--faixo-navy);
 }
 
 .driver-shortcuts small {
@@ -240,5 +358,11 @@
 
   .driver-record-header {
     flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .driver-spinner {
+    animation-duration: 2s;
   }
 }
