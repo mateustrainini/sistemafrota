@@ -43,7 +43,7 @@ function renderVehicles() {
       <td class="text-end">
         <button class="table-action" data-delete="vehicle" data-id="${esc(vehicle.id)}" aria-label="Excluir ${esc(vehicle.placa)}">Excluir</button>
         <button class="table-action" data-edit="vehicle" data-id="${esc(vehicle.id)}" aria-label="Editar ${esc(vehicle.placa)}">Editar</button>
-        <a class="table-action" href="/maintenance.html?veiculo_id=${encodeURIComponent(vehicle.id)}">Historico</a>
+        <a class="table-action" href="/views/admin/maintenance.html?veiculo_id=${encodeURIComponent(vehicle.id)}">Historico</a>
         </td>
     </tr>`).join('');
   document.getElementById('vehicle-empty').classList.toggle('d-none', rows.length > 0);

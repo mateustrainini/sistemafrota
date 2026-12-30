@@ -25,6 +25,35 @@ npm start
 
 Abra `http://localhost:3000`. Para executar os testes automatizados, rode `npm test`. O endpoint `GET /api/health` confirma que o processo web esta respondendo; ele nao substitui uma verificacao de conexao com o banco.
 
+## Estrutura do projeto
+
+```text
+.
+├── api/                 Adaptador de entrada para a publicacao serverless
+├── backend/             API Express, autenticacao e rotas
+├── lib/                 Calculos compartilhados da frota
+├── scripts/             Utilitarios operacionais, como o backup
+├── test/                Testes automatizados
+├── views/
+│   ├── admin/
+│   │   ├── dashboard.html, drivers.html, fuel.html
+│   │   ├── maintenance.html, reports.html, vehicles.html
+│   │   ├── css/         Folhas de estilo da administracao
+│   │   └── js/          Scripts da administracao
+│   ├── logo/            Logos, favicon e icones
+│   ├── motorista/
+│   │   ├── painel.html
+│   │   └── js/painel.js
+│   └── public/
+│       ├── index.html
+│       └── login.html
+├── banco.sql            Estrutura e politicas do banco Supabase
+├── server.js            Inicializacao do servidor web
+└── vercel.json          Reescritas para publicacao na Vercel
+```
+
+O servidor publica a arvore inteira de `views/` sob `/views/`, mantendo os caminhos de URL iguais aos caminhos fisicos: por exemplo, `views/admin/dashboard.html` fica em `/views/admin/dashboard.html`, seu CSS em `/views/admin/css/style.css`, e o painel em `/views/motorista/painel.html`. Os caminhos antigos na raiz continuam disponiveis como aliases de compatibilidade.
+
 ## Escopo implementado
 
 - Login e sessao Supabase, layout responsivo com navegacao.
