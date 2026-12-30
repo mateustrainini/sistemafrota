@@ -1,0 +1,89 @@
+.driver {
+  min-height: 100vh;
+}
+
+.driver-top {
+  align-items: center;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+}
+
+.driver-top .brand {
+  margin: 0;
+  padding: 0;
+}
+
+.driver-main {
+  margin: 0 auto;
+  max-width: 520px;
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.driver-greeting {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: var(--space-1);
+}
+
+.btn.driver-fuel-button {
+  background: var(--faixo-navy);
+  border: 0;
+  border-bottom: 6px solid var(--faixo-green);
+  border-radius: var(--radius-lg);
+  color: var(--text-light);
+  font: 700 24px var(--font-heading);
+  min-height: 112px;
+  margin-top: var(--space-4);
+  width: 100%;
+}
+
+.btn.driver-fuel-button:hover:not(:disabled) {
+  background: var(--faixo-blue);
+  color: var(--text-light);
+}
+
+.btn.driver-fuel-button:disabled {
+  opacity: .65;
+}
+
+.driver-shortcuts {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--space-3);
+}
+
+.driver-shortcuts .btn {
+  border: 1px solid var(--border-color);
+  min-height: 64px;
+}
+
+.driver-shortcuts small {
+  display: block;
+}
+
+.driver-last {
+  border-top: 1px solid var(--border-color);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+}
+
+.driver-total {
+  display: flex;
+  font-size: 16px;
+  justify-content: space-between;
+}
+
+.driver .form-control,
+.driver .form-select {
+  font-size: 16px;
+}
+
+@media (min-width: 576px) {
+  .driver-main {
+    padding-top: var(--space-6);
+  }
+}
