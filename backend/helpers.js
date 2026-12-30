@@ -166,7 +166,7 @@ async function validateVehicle(vehicleId) {
 
 async function validateDriver(driverId) {
   const row = resultOrThrow(await db.from('perfis')
-    .select('id, nome, tipo').eq('id', driverId).eq('tipo', 200).maybeSingle());
+    .select('id, nome, tipo').eq('id', driverId).maybeSingle());
   if (!row) fail(400, 'Motorista nao encontrado.');
   return row;
 }

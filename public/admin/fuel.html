@@ -85,26 +85,57 @@
                 class="btn btn-primary" data-action="new-fuel">+ Novo
                 abastecimento</button>
             </div>
-            <div class="table-card"><div
-                class="table-toolbar filter-toolbar"><div><h2
-                    class="h6 mb-1">Lançamentos</h2><span id="fuel-count"
-                    class="small text-secondary"></span></div><div
-                  class="filter-group"><select id="fuel-vehicle-filter"
-                    class="form-select" aria-label="Filtrar por veiculo"><option
-                      value>Todos os veículos</option></select><input
+            <div class="table-card">
+              <div
+                class="table-toolbar filter-toolbar">
+                <div>
+                  <h2
+                    class="h6 mb-1">Lançamentos</h2>
+                  <span id="fuel-count"
+                    class="small text-secondary">
+                  </span>
+                </div>
+                <div
+                  class="filter-group">
+                  <select id="fuel-vehicle-filter"
+                    class="form-select" aria-label="Filtrar por veiculo">
+                    <option
+                      value>Todos os veículos</option>
+                  </select>
+                  <input
                     id="fuel-from" class="form-control" type="date"
-                    aria-label="Data inicial"><input id="fuel-to"
+                    aria-label="Data inicial">
+                  <input id="fuel-to"
                     class="form-control" type="date"
-                    aria-label="Data final"><button class="btn btn-light"
-                    data-action="filter-fuel">Filtrar</button></div></div><div
-                class="table-responsive"><table
-                  class="table align-middle"><thead><tr><th>DATA</th><th>VEÍCULO</th><th>KM</th><th>LITROS</th><th>TOTAL</th><th>CONSUMO</th><th
-                        class="text-end">AÇÕES</th></tr></thead><tbody
-                    id="fuel-rows"></tbody></table><div id="fuel-empty"
-                  class="empty-state d-none"><span
-                    class="empty-icon">◉</span><strong>Nenhum abastecimento
-                    encontrado</strong><span>Registre um abastecimento para
-                    acompanhar o consumo.</span></div></div></div>
+                    aria-label="Data final">
+                  <button class="btn btn-light"
+                    data-action="filter-fuel">Filtrar</button>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th>DATA</th>
+                      <th>VEÍCULO</th>
+                      <th>MOTORISTA</th>
+                      <th>KM</th>
+                      <th>LITROS</th>
+                      <th>TOTAL</th>
+                      <th>CONSUMO</th>
+                      <th class="text-end">AÇÕES</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fuel-rows"></tbody>
+                </table>
+                <div id="fuel-empty" class="empty-state d-none">
+                  <span class="empty-icon">◉</span>
+                  <strong>Nenhum abastecimento encontrado</strong>
+                  <span>Registre um abastecimento para
+                    acompanhar o consumo.</span>
+                </div>
+              </div>
+            </div>
           </section>
         </div>
       </main>
