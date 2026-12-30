@@ -6,7 +6,8 @@ process.env.SUPABASE_ANON_KEY = 'test-anon-key';
 process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role-key';
 process.env.DRIVER_DEFAULT_PASSWORD = 'test-default-password';
 
-const { authClient, db } = require('../backend/clients');
+const { db } = require('../backend/clients');
+const authClient = { auth: { admin: db.auth.admin } };
 const drivers = require('../backend/routes/drivers');
 
 const userId = 'c0a80101-0000-4000-8000-000000000001';
