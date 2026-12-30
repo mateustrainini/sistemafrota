@@ -12,6 +12,8 @@ const vehicles = require('./routes/vehicles');
 const fuel = require('./routes/fuel');
 const maintenance = require('./routes/maintenance');
 const drivers = require('./routes/drivers');
+const motorista = require('./routes/nivel1/motorista');
+const perfil = require('./routes/nivel1/perfil');
 
 const router = express.Router();
 
@@ -29,8 +31,24 @@ router.post('/auth/login', rateLimit({
 router.use(authenticate);
 router.get('/auth/me', auth.currentUser);
 
+// Rotas de perfil e motorista exigem autenticação e são registradas antes do bloqueio de admin.
+router.get('/perfil', asyncRoute(perfil.show));
+router.put('/perfil', asyncRoute(perfil.update));
+router.put('/perfil/senha', rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Muitas tentativas de alteração de senha. Tente novamente em 15 minutos.' }
+}), asyncRoute(perfil.changePassword));
+
+router.get('/motorista/veiculos', asyncRoute(motorista.listVehicles));
+router.get('/motorista/abastecimentos', asyncRoute(motorista.listFuel));
+router.post('/motorista/abastecimentos', asyncRoute(motorista.createFuel));
+
 //============================================================================
 // --
+
 // -----------======== ROTAS PROTEGIDAS - ADMINISTRADORES ===========---------------
 router.use(authenticateAdmin);
 

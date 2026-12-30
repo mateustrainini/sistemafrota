@@ -73,7 +73,7 @@ O servidor publica a arvore inteira de `views/` sob `/views/`, mantendo os camin
 - A API aplica cabecalhos HTTP de seguranca, politica CSP e limite de 10 tentativas de login por IP a cada 15 minutos. A chave service role permanece apenas no backend.
 - Publique o servidor Node em um host com HTTPS e Node.js 22+, configure as variaveis de ambiente do `.env.example` no gerenciador de secrets do host e execute `npm start`. Nao publique `.env`.
 - Se o host estiver atras de proxy reverso, defina `TRUST_PROXY_HOPS` para a quantidade exata de proxies confiaveis; deixe `0` quando nao houver proxy.
-- Configure o Supabase para exigir HTTPS e revise as politicas RLS antes da entrada em producao. Todos os usuarios autenticados podem operar os registros; as politicas RLS nao os isolam por usuario.
+- Configure o Supabase para exigir HTTPS. Execute `banco.sql` no SQL Editor para remover as policies amplas de `authenticated`; RLS permanece habilitado e o acesso aos dados deve ocorrer pelas rotas do backend, que usam a chave `service_role`. A alteracao do arquivo nao atualiza policies ja existentes no projeto: esse passo operacional precisa ser executado no Supabase.
 - Para backup manual no Windows: instale o PostgreSQL client tools compativel, defina `SUPABASE_DB_URL` no ambiente (nao no repositorio) e execute `.\scripts\backup.ps1`. O arquivo custom `.dump` e gravado em `backups\`, ignorado pelo Git.
 - Agende o backup de acordo com o RPO da operacao, armazene a copia fora do servidor e teste periodicamente a restauracao com `pg_restore` em um projeto de homologacao.
 - Antes da publicacao, valide login, cadastro, lancamentos, filtros, calculos e layout em celular usando uma conta e um mes de dados de homologacao.

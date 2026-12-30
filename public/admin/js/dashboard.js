@@ -30,12 +30,21 @@ function renderDashboard() {
   const metrics = [
     { label: 'Km rodados', value: report.current.km_rodado == null ? '—' : `${quantity.format(report.current.km_rodado)} km`, symbol: '↗', key: 'km_rodado' },
     { label: 'Litros abastecidos', value: `${quantity.format(report.current.litros)} L`, symbol: '◉', key: 'litros' },
-    { label: 'Gasto com combustivel', value: money.format(report.current.fuel_cost), symbol: 'R$', key: 'fuel_cost' },
-    { label: 'Gasto com manutencao', value: money.format(report.current.maintenance_cost), symbol: '⚙', key: 'maintenance_cost' },
+    { label: 'Gasto com combustível', value: money.format(report.current.fuel_cost), symbol: 'R$', key: 'fuel_cost' },
+    { label: 'Gasto com manutenção', value: money.format(report.current.maintenance_cost), symbol: '⚙', key: 'maintenance_cost' },
     { label: 'Custo por km', value: report.current.cost_per_km == null ? 'Sem dados' : `${money.format(report.current.cost_per_km)}/km`, symbol: '⌁', key: 'cost_per_km' }
   ];
   document.getElementById('dashboard-metrics').innerHTML = metrics.map((metric) => `
-    <div class="col-6 col-md-4 col-xxl"><div class="metric-card"><div class="metric-top"><span>${metric.label}</span><span class="metric-symbol">${metric.symbol}</span></div><div class="metric-value">${metric.value}</div><div class="metric-change">${variationMarkup(report.current[metric.key], report.previous[metric.key], metric.key)}</div></div></div>`).join('');
+    <div class="col-6 col-md-4 col-xxl">
+      <div class="metric-card">
+        <div class="metric-top">
+          <span>${metric.label}</span>
+          <span class="metric-symbol">${metric.symbol}</span>
+        </div>
+        <div class="metric-value">${metric.value}</div>
+        <div class="metric-change">${variationMarkup(report.current[metric.key], report.previous[metric.key], metric.key)}</div>
+      </div>
+    </div>`).join('');
   renderCharts(report);
   renderRanking();
 }

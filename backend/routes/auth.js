@@ -46,7 +46,7 @@ async function login(req, res) {
 }
 
 function currentUser(req, res) {
-  res.json({ id: req.user.id, email: req.user.email, tipo: req.user.tipo });
+  res.json({ id: req.user.id, email: req.user.email, tipo: req.user.tipo, nome: req.user.nome });
 }
 
 module.exports = { login, currentUser };

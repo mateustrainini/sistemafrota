@@ -10,13 +10,13 @@ async function authenticate(req, res, next) {
     if (error || !data.user) return res.status(401).json({ error: 'Sessão inválida ou expirada.' });
 
     const perfil = resultOrThrow(await db.from('perfis')
-      .select('tipo')
-      .eq('email', data.user.email)
+      .select('tipo, nome')
+      .eq('id', data.user.id)
       .eq('ativo', true)
       .maybeSingle());
     if (!perfil) return res.status(403).json({ error: 'Usuário sem perfil ativo.' });
 
-    req.user = { ...data.user, tipo: perfil.tipo };
+    req.user = { ...data.user, tipo: perfil.tipo, nome: perfil.nome };
     next();
   } catch (err) {
     next(err);

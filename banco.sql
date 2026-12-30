@@ -128,18 +128,8 @@ alter table public.tipos_manutencao enable row level security;
 alter table public.manutencoes enable row level security;
 
 drop policy if exists perfis_proprio on public.perfis;
-create policy perfis_proprio on public.perfis
-  for all to authenticated using (auth.uid() = id) with check (auth.uid() = id);
 drop policy if exists veiculos_proprio on public.veiculos;
-create policy veiculos_proprio on public.veiculos
-  for all to authenticated using (true) with check (true);
 drop policy if exists abastecimentos_proprio on public.abastecimentos;
-create policy abastecimentos_proprio on public.abastecimentos
-  for all to authenticated using (true) with check (true);
 drop policy if exists tipos_manutencao_visiveis on public.tipos_manutencao;
 drop policy if exists tipos_manutencao_proprios on public.tipos_manutencao;
-create policy tipos_manutencao_proprios on public.tipos_manutencao
-  for all to authenticated using (true) with check (true);
 drop policy if exists manutencoes_proprias on public.manutencoes;
-create policy manutencoes_proprias on public.manutencoes
-  for all to authenticated using (true) with check (true);
