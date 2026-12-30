@@ -1,4 +1,4 @@
-const { authClient } = require('../clients');
+const { db, authClient } = require('../clients');
 const { fail, text, resultOrThrow } = require('../helpers');
 
 const EMAIL_PATTERN = /^[^\s@]+@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i;
