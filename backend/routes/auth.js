@@ -27,16 +27,21 @@ async function login(req, res) {
     }
     throw error;
   }
-  
+
   if (!data || !data.session || !data.user) fail(401, 'E-mail ou senha incorretos.');
 
-  const query = await db.from('perfis').select('tipo').eq('email', data.user.email).eq('ativo', true);
-  const tipo = resultOrThrow(query);
-  if (!tipo || tipo === null || tipo === '') fail(400, 'Erro ao identificar o perfil. Tente novamente mais tarde.');
+  const query = await db.from('perfis')
+    .select('tipo')
+    .eq('id', data.user.id)
+    .eq('ativo', true)
+    .maybeSingle();
+
+  const perfil = resultOrThrow(query);
+  if (!perfil || !perfil.tipo) fail(403, 'Usuário sem perfil ativo.');
 
   res.json({
     access_token: data.session.access_token,
-    user: { id: data.user.id, email: data.user.email, tipo: tipo }
+    user: { id: data.user.id, email: data.user.email, tipo: perfil.tipo }
   });
 }
 
