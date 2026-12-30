@@ -1,5 +1,3 @@
-proteger(100);
-
 const driverModal = new bootstrap.Modal(document.getElementById('driver-modal'));
 const driverForm = document.getElementById('driver-form');
 

@@ -1,4 +1,4 @@
-proteger(100);
+
 
 async function loadFuel() {
   const { state } = window.Frota;

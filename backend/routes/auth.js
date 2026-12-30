@@ -49,4 +49,4 @@ function currentUser(req, res) {
   res.json({ id: req.user.id, email: req.user.email, tipo: req.user.tipo });
 }
 
-module.exports = { login, currentUser, authAdmin };
+module.exports = { login, currentUser };

@@ -1,5 +1,3 @@
-proteger(100);
-
 async function loadMaintenance() {
   const { state } = window.Frota;
   try {

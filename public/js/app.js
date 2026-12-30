@@ -22,12 +22,12 @@ async function api(url, options = {}) {
   const token = localStorage.getItem(TOKEN_KEY) || null;
 
   const headers = { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers };
-  
+
   if (token) headers.Authorization = `Bearer ${token}`;
 
   const response = await fetch(url, { ...options, headers });
   const body = await response.json().catch(() => ({}));
-  
+
   if (!response.ok) {
     if (response.status === 401 && token) {
       localStorage.removeItem(TOKEN_KEY);
@@ -175,12 +175,20 @@ function percentChange(current, previous) {
   return ((current - previous) / previous) * 100;
 }
 
-async function requireAuth() {
+async function requireAuth(...tipos) {
+  if (!tipos.length) tipos = [100]; // sem informar, só admin
+
   if (!localStorage.getItem(TOKEN_KEY)) {
     window.location.replace('/login.html');
     throw new Error('Sessão ausente.');
   }
-  const user = await api('/api/auth/me');
+  const user = await api('/auth/me');
+  if (!tipos.includes(user.tipo)) {
+    window.location.replace(user.tipo === 100 ? '/dashboard.html' : '/motorista/painel.html');
+    throw new Error('Acesso negado.');
+  }
+
+  document.body.hidden = false;
   state.user = user;
   document.querySelectorAll('.user-email').forEach((email) => {
     email.textContent = user.email || '';

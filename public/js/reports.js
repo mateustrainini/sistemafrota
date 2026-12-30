@@ -1,5 +1,3 @@
-proteger(100);
-
 async function loadReport() {
   const monthInput = document.getElementById('report-month');
   if (!monthInput.value) monthInput.value = currentMonth();

@@ -1,4 +1,5 @@
-const { authClient } = require('./clients');
+const { db, authClient } = require('./clients');
+const { resultOrThrow } = require('./helpers');
 
 async function authenticate(req, res, next) {
   try {
