@@ -1,5 +1,3 @@
-
-
 async function loadFuel() {
   const { state } = window.Frota;
   try {
@@ -13,7 +11,12 @@ async function loadFuel() {
 async function initializeFuel() {
   const { state } = window.Frota;
   try {
-    state.vehicles = await api('/api/veiculos');
+    const [vehicles, drivers] = await Promise.all([
+      api('/api/veiculos'),
+      api('/api/motoristas')
+    ]);
+    state.vehicles = vehicles;
+    state.drivers = drivers;
     const select = document.getElementById('fuel-vehicle-filter');
     select.innerHTML = `<option value="">Todos os veiculos</option>${state.vehicles.map((vehicle) => `<option value="${esc(vehicle.id)}">${esc(vehicle.placa)} · ${esc(vehicle.marca)} ${esc(vehicle.modelo)}</option>`).join('')}`;
     await loadFuel();
@@ -26,10 +29,14 @@ function renderFuel() {
   document.getElementById('fuel-count').textContent = `${rows.length} ${rows.length === 1 ? 'registro' : 'registros'}`;
   document.getElementById('fuel-rows').innerHTML = rows.map((row) => {
     const vehicle = state.vehicles.find((item) => item.id === row.veiculo_id);
+    const driver = state.drivers.find((item) => item.id === row.motorista_id);
     return `<tr>
               <td>${formatDate(row.data)}</td>
               <td>
                 <span class="vehicle-name">${esc(vehicle ? vehicle.placa : '—')}</span>
+              </td>
+              <td>
+                <span class="driver-name">${esc(driver ? driver.nome : '—')}</span>
               </td>
               <td>${quantity.format(Number(row.km))}</td>
               <td>${quantity.format(Number(row.litros))} L${row.tanque_cheio ? ' <span class="status-badge">Cheio</span>' : ''}</td>

@@ -14,20 +14,23 @@
     <div class="app-layout">
       <aside class="sidebar">
         <a class="brand" href="/admin/dashboard.html"><span
-            class="brand-mark"><img src="/logo/simbolo.svg" alt=""></span><span>Faixo<span
+            class="brand-mark"><img src="/logo/simbolo.svg"
+              alt></span><span>Faixo<span
               class="brand-dot">.</span></span></a>
         <div class="eyebrow sidebar-label">MENU PRINCIPAL</div>
         <nav class="nav flex-column" aria-label="Navegacao principal">
           <a class="nav-link" href="/admin/dashboard.html"><span
               class="nav-icon">⌂</span>Visão geral</a><a class="nav-link"
-            href="/admin/vehicles.html"><span class="nav-icon">▣</span>Veículos</a><a
+            href="/admin/vehicles.html"><span
+              class="nav-icon">▣</span>Veículos</a><a
             class="nav-link" href="/admin/drivers.html"><span
               class="nav-icon">♙</span>Motoristas</a><a
             class="nav-link active" href="/admin/fuel.html"><span
               class="nav-icon">◉</span>Abastecimentos</a><a class="nav-link"
             href="/admin/maintenance.html"><span
               class="nav-icon">⚙</span>Manutenções</a><a class="nav-link"
-            href="/admin/reports.html"><span class="nav-icon">▤</span>Relatórios</a>
+            href="/admin/reports.html"><span
+              class="nav-icon">▤</span>Relatórios</a>
         </nav>
         <div class="sidebar-bottom"><div class="user-chip"><span
               class="user-avatar">F</span><span id="user-email"
@@ -46,15 +49,18 @@
           id="mobile-nav">
           <div class="offcanvas-header"><a class="brand"
               href="/admin/dashboard.html"><span
-                class="brand-mark"><img src="/logo/simbolo.svg" alt=""></span><span>Faixo<span
+                class="brand-mark"><img src="/logo/simbolo.svg"
+                  alt></span><span>Faixo<span
                   class="brand-dot">.</span></span></a><button type="button"
               class="btn-close" data-bs-dismiss="offcanvas"
               aria-label="Fechar menu"></button></div>
           <div class="offcanvas-body"><nav class="nav flex-column"><a
                 class="nav-link" href="/admin/dashboard.html">⌂ &nbsp; Visão
-                geral</a><a class="nav-link" href="/admin/vehicles.html">▣ &nbsp;
+                geral</a><a class="nav-link" href="/admin/vehicles.html">▣
+                &nbsp;
                 Veiculos</a><a class="nav-link active" href="/admin/fuel.html">◉
-                &nbsp; Abastecimentos</a><a class="nav-link" href="/admin/drivers.html">♙
+                &nbsp; Abastecimentos</a><a class="nav-link"
+                href="/admin/drivers.html">♙
                 &nbsp; Motoristas</a><a class="nav-link"
                 href="/admin/maintenance.html">⚙ &nbsp; Manutenções</a><a
                 class="nav-link" href="/admin/reports.html">▤ &nbsp;
@@ -66,12 +72,19 @@
         </div>
         <div class="page-container">
           <section id="view-fuel" class="view-panel">
-            <div class="page-heading"><div><p class="eyebrow">CUSTOS E
-                  CONSUMO</p><h1>Abastecimentos</h1><p
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">CUSTOS E
+                  CONSUMO</p>
+                <h1>Abastecimentos</h1>
+                <p
                   class="text-secondary mb-0">Consulte e registre os
-                  abastecimentos da frota.</p></div><button
+                  abastecimentos da frota.</p>
+              </div>
+              <button
                 class="btn btn-primary" data-action="new-fuel">+ Novo
-                abastecimento</button></div>
+                abastecimento</button>
+            </div>
             <div class="table-card"><div
                 class="table-toolbar filter-toolbar"><div><h2
                     class="h6 mb-1">Lançamentos</h2><span id="fuel-count"
@@ -97,19 +110,45 @@
       </main>
     </div>
     <div class="modal fade" id="record-modal" tabindex="-1"
-      aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div
-          class="modal-content"><div class="modal-header"><div><p
-                class="eyebrow mb-1">DADOS DO REGISTRO</p><h2 id="modal-title"
-                class="modal-title h5"></h2></div><button type="button"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div
+          class="modal-content"><div class="modal-header">
+            <div>
+              <p
+                class="eyebrow mb-1">DADOS DO REGISTRO
+              </p>
+              <h2 id="modal-title"
+                class="modal-title h5">
+              </h2>
+            </div>
+            <button type="button"
               class="btn-close" data-bs-dismiss="modal"
-              aria-label="Fechar"></button></div><form id="record-form"><div
-              class="modal-body"><div id="form-error"
-                class="alert alert-danger d-none" role="alert"></div><div
-                id="form-fields" class="row g-3"></div></div><div
-              class="modal-footer"><button type="button" class="btn btn-light"
-                data-bs-dismiss="modal">Cancelar</button><button type="submit"
+              aria-label="Fechar"></button>
+          </div>
+          <form id="record-form">
+            <div
+              class="modal-body">
+              <div id="form-error"
+                class="alert alert-danger d-none" role="alert">
+              </div>
+              <div
+                id="form-fields" class="row g-3">
+              </div>
+            </div>
+            <div
+              class="modal-footer">
+              <button type="button" class="btn btn-light"
+                data-bs-dismiss="modal">Cancelar
+              </button>
+              <button type="submit"
                 class="btn btn-primary">Salvar
-                registro</button></div></form></div></div></div>
+                registro</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
     <div id="toast-container"
       class="toast-container position-fixed bottom-0 end-0 p-3"
       aria-live="polite"></div>

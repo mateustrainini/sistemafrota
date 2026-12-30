@@ -5,7 +5,8 @@ const {
   readFuel,
   resultOrThrow,
   uuid,
-  validateMileage
+  validateMileage,
+  validateDriver
 } = require('../helpers');
 const { calculateFuelConsumption } = require('../../lib/fleet-calculations');
 
@@ -15,6 +16,13 @@ async function list(req, res) {
   query = queryFilters(req.query, query);
   const rows = resultOrThrow(await query);
   const vehicleIds = [...new Set(rows.map((row) => row.veiculo_id))];
+  const driverIds = [...new Set(rows.map((row) => row.motorista_id).filter(Boolean))];
+  const drivers = driverIds.length
+    ? resultOrThrow(await db.from('perfis')
+      .select('id, nome')
+      .in('id', driverIds))
+    : [];
+  const driversById = new Map(drivers.map((driver) => [driver.id, driver]));
   let allFuel = [];
   if (req.query.veiculo_id) {
     allFuel = resultOrThrow(await db.from('abastecimentos').select('id, data, km, litros, valor_total, tanque_cheio, criado_em')
@@ -27,26 +35,35 @@ async function list(req, res) {
   const consumption = calculateFuelConsumption(allFuel);
   res.json(rows.map((row) => ({
     ...row,
+    motorista: driversById.get(row.motorista_id) || null,
     km_l: consumption.has(row.id) ? consumption.get(row.id).km_l : null
   })));
 }
 
 async function create(req, res) {
   const vehicleId = uuid(req.body.veiculo_id, 'Veiculo');
+  const driverId = uuid(req.body.motorista_id, 'Motorista');
   const payload = readFuel(req.body);
-  await validateMileage(vehicleId, payload.data, payload.km, 'abastecimentos');
+  await Promise.all([
+    validateDriver(driverId),
+    validateMileage(vehicleId, payload.data, payload.km, 'abastecimentos')
+  ]);
   res.status(201).json(resultOrThrow(await db.from('abastecimentos')
-    .insert({ ...payload, veiculo_id: vehicleId, user_id: req.user.id }).select().single()));
+    .insert({ ...payload, veiculo_id: vehicleId, motorista_id: driverId, user_id: req.user.id }).select().single()));
 }
 
 async function update(req, res) {
   const id = uuid(req.params.id, 'Abastecimento');
   const vehicleId = uuid(req.body.veiculo_id, 'Veiculo');
+  const driverId = uuid(req.body.motorista_id, 'Motorista');
   const payload = readFuel(req.body);
-  await validateMileage(vehicleId, payload.data, payload.km, 'abastecimentos', id);
-  const updated = resultOrThrow(await db.from('abastecimentos').update({ ...payload, veiculo_id: vehicleId })
+  await Promise.all([
+    validateDriver(driverId),
+    validateMileage(vehicleId, payload.data, payload.km, 'abastecimentos', id)
+  ]);
+  const updated = resultOrThrow(await db.from('abastecimentos').update({ ...payload, veiculo_id: vehicleId, motorista_id: driverId })
     .eq('id', id).select().maybeSingle());
-  if (!updated) fail(404, 'Abastecimento nao encontrado.');
+  if (!updated) fail(404, 'Abastecimento não encontrado.');
   res.json(updated);
 }
 

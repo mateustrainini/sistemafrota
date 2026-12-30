@@ -15,8 +15,14 @@ function vehicleOptions(selectedId) {
   return `<option value="">Selecione...</option>${vehicles.map((vehicle) => `<option value="${Frota.esc(vehicle.id)}"${Frota.selected(vehicle.id, selectedId)}>${Frota.esc(`${vehicle.placa} · ${vehicle.marca} ${vehicle.modelo}`)}${vehicle.ativo ? '' : ' (inativo)'}</option>`).join('')}`;
 }
 
+function driverOptions(selectedId) {
+  const drivers = Frota.state.drivers.filter((driver) => driver.ativo || driver.id === selectedId);
+  return `<option value="">Selecione...</option>${drivers.map((driver) => `<option value="${Frota.esc(driver.id)}"${Frota.selected(driver.id, selectedId)}>${Frota.esc(`${driver.nome}`)}${driver.ativo ? '' : ' (inativo)'}</option>`).join('')}`;
+}
+
 function recordFilters(prefix) {
   const vehicle = document.getElementById(`${prefix}-vehicle-filter`).value;
+  // const driver = document.getElementById(`${prefix}-driver-filter`).value;
   const from = document.getElementById(`${prefix}-from`).value;
   const to = document.getElementById(`${prefix}-to`).value;
   return new URLSearchParams(Object.entries({ veiculo_id: vehicle, de: from, ate: to }).filter(([, value]) => value));
@@ -49,6 +55,7 @@ function openForm(kind, record = null) {
   } else if (kind === 'fuel') {
     fields.innerHTML = [
       inputField('Veiculo', 'veiculo_id', '', 'text', { choices: vehicleOptions(val('veiculo_id')) }),
+      inputField('Motorista', 'motorista_id', '', 'text', { choices: driverOptions(val('motorista_id')) }),
       inputField('Data', 'data', val('data', todayInput()), 'date', { col: 'col-sm-6' }),
       inputField('Quilometragem', 'km', val('km'), 'number', { col: 'col-sm-6', min: '0', step: '0.1' }),
       inputField('Litros', 'litros', val('litros'), 'number', { col: 'col-sm-6', min: '0.001', step: '0.001' }),
@@ -112,6 +119,9 @@ document.addEventListener('click', async (event) => {
   if (action && kinds[action.dataset.action]) {
     const kind = kinds[action.dataset.action];
     try {
+      if (kind === 'fuel' && !Frota.state.drivers.length) {
+        Frota.state.drivers = await Frota.api('/api/motoristas');
+      }
       if (kind === 'maintenance' && !Frota.state.maintenanceTypes.length) {
         Frota.state.maintenanceTypes = await Frota.api('/api/tipos-manutencao');
       }
@@ -126,6 +136,9 @@ document.addEventListener('click', async (event) => {
   const record = records.find((row) => row.id === edit.dataset.id);
   if (!record) return;
   try {
+    if (edit.dataset.edit === 'fuel' && !Frota.state.drivers.length) {
+      Frota.state.drivers = await Frota.api('/api/motoristas');
+    }
     if (edit.dataset.edit === 'maintenance' && !Frota.state.maintenanceTypes.length) {
       Frota.state.maintenanceTypes = await Frota.api('/api/tipos-manutencao');
     }

@@ -151,6 +151,7 @@ function queryFilters(query, builder) {
   const to = query.ate ? dateValue(query.ate) : null;
   if (from && to && from > to) fail(400, 'A data inicial deve ser anterior a data final.');
   if (query.veiculo_id) builder = builder.eq('veiculo_id', uuid(query.veiculo_id, 'Veiculo'));
+  if (query.motorista_id) builder = builder.eq('motorista_id', uuid(query.motorista_id, 'Motorista'));
   if (from) builder = builder.gte('data', from);
   if (to) builder = builder.lte('data', to);
   return builder;
@@ -160,6 +161,13 @@ async function validateVehicle(vehicleId) {
   const row = resultOrThrow(await db.from('veiculos')
     .select('id, km_inicial').eq('id', vehicleId).maybeSingle());
   if (!row) fail(400, 'Veiculo nao encontrado.');
+  return row;
+}
+
+async function validateDriver(driverId) {
+  const row = resultOrThrow(await db.from('perfis')
+    .select('id, nome, tipo').eq('id', driverId).eq('tipo', 200).maybeSingle());
+  if (!row) fail(400, 'Motorista nao encontrado.');
   return row;
 }
 
@@ -196,7 +204,7 @@ async function validateMileage(vehicleId, date, km, table, recordId) {
 function normalizePlate(value) {
   const plate = String(value || '').toUpperCase().replace(/[\s-]/g, '');
   if (!/^[A-Z]{3}\d{4}$|^[A-Z]{3}\d[A-Z]\d{2}$/.test(plate)) {
-    fail(400, 'Informe uma placa valida (ABC1234 ou ABC1D23).');
+    fail(400, 'Informe uma placa válida (ABC1234 ou ABC1D23).');
   }
   return plate;
 }
@@ -248,6 +256,7 @@ module.exports = {
   uuid,
   queryFilters,
   validateMileage,
+  validateDriver,
   normalizePlate,
   readFuel,
   readMaintenance
